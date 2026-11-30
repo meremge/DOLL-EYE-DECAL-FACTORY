@@ -1,0 +1,4360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DOLL・美プラ アイデカール＆試着スタジオ v9 // CYBER DECAL &amp; FITTING FORGE</title>
+    <meta name="theme-color" content="#00f0ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EYE DECAL FT">
+ 
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --panel-bg: #111827;
+            --border-color: #1f2937;
+            --accent-cyan: #00f0ff;
+            --accent-green: #00ff88;
+            --accent-yellow: #fde047;
+            --accent-pink: #ff0055;
+            --accent-purple: #c084fc;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+        }
+        *, *::before, *::after { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: clip;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Meiryo, monospace;
+        }
+        body {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            width: 100%;
+            max-width: 1280px;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cyber-header {
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.96), rgba(9, 13, 22, 0.98));
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            border-bottom: 2px solid var(--accent-cyan);
+            border-radius: 12px;
+            padding: 12px 14px;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.14);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+        .header-icon-box {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            border-radius: 10px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.25);
+        }
+        h1 {
+            margin: 0;
+            font-size: 15px;
+            letter-spacing: 0.5px;
+            color: var(--accent-cyan);
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.45);
+            overflow-wrap: anywhere;
+        }
+        .header-sub {
+            font-size: 10px;
+            color: var(--accent-green);
+            letter-spacing: 0.6px;
+            margin-top: 2px;
+            overflow-wrap: anywhere;
+        }
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .badge {
+            font-size: 11px;
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--accent-cyan);
+            padding: 3px 8px;
+            border-radius: 4px;
+            border: 1px solid var(--accent-cyan);
+            white-space: nowrap;
+        }
+
+        .grid-main {
+            display: grid;
+            grid-template-columns: 1.08fr 0.92fr;
+            gap: 14px;
+            width: 100%;
+            min-width: 0;
+        }
+        @media (max-width: 980px) {
+            .grid-main { grid-template-columns: 1fr; }
+        }
+        .panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+            min-width: 0;
+        }
+        .panel-title {
+            font-size: 12px;
+            color: var(--accent-cyan);
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .frame-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .frame-tab {
+            background: #06090f;
+            border: 1px solid #334155;
+            color: var(--text-muted);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+            transition: 0.15s;
+        }
+        .frame-tab.active {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.1);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.18);
+        }
+
+        /* スタンプ編集モード専用バナー */
+        .stamp-editor-banner {
+            background: linear-gradient(135deg, rgba(253, 224, 71, 0.16), rgba(192, 132, 252, 0.14));
+            border: 1px solid var(--accent-yellow);
+            border-radius: 8px;
+            padding: 9px 10px;
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stamp-editor-banner.active {
+            display: flex;
+        }
+
+        .studio-subtabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        @media (max-width: 540px) {
+            .studio-subtabs { grid-template-columns: repeat(2, 1fr); }
+        }
+        .subtab-btn {
+            background: #06090f;
+            border: 1px solid #334155;
+            color: var(--text-muted);
+            padding: 7px 6px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+        .subtab-btn.active {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.14);
+        }
+        .subtab-pane {
+            display: none;
+            flex-direction: column;
+            gap: 8px;
+            background: #06090f;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 9px;
+        }
+        .subtab-pane.active {
+            display: flex;
+        }
+
+        .layer-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            background: #06090f;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 8px;
+        }
+        .layer-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            border: 1px solid #1e293b;
+            background: #0b1120;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        .layer-item.active {
+            border-color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.1);
+            box-shadow: inset 0 0 8px rgba(0, 240, 255, 0.15);
+        }
+        .layer-left {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            min-width: 0;
+            flex: 1;
+        }
+        .layer-name {
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .layer-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .mini-chip {
+            background: #111827;
+            border: 1px solid #334155;
+            color: var(--text-main);
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .mini-chip:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); }
+        .mini-chip.on {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+        }
+        .mini-chip.yellow-on {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+            background: rgba(253, 224, 71, 0.14);
+        }
+        .mini-chip.png-chip:hover {
+            border-color: var(--accent-purple);
+            color: var(--accent-purple);
+        }
+        .mini-chip.del-chip:hover {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+        }
+
+        .stamp-box {
+            background: #06090f;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 9px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .stamp-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .stamp-title {
+            font-size: 11px;
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+        .stamp-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+        }
+        @media (max-width: 540px) {
+            .stamp-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+        .stamp-btn {
+            background: #0b1120;
+            border: 1px solid #334155;
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 6px 4px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: center;
+        }
+        .stamp-btn:hover {
+            border-color: var(--accent-yellow);
+            color: var(--accent-yellow);
+        }
+        .stamp-btn.active-stamp {
+            border-color: var(--accent-green);
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.12);
+        }
+
+        .stamp-float-bar {
+            background: rgba(17, 24, 39, 0.96);
+            border: 1px solid var(--accent-yellow);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        .stamp-float-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 11px;
+            color: var(--accent-yellow);
+            font-weight: bold;
+        }
+
+        .control-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            min-width: 0;
+        }
+        .control-row-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            min-width: 0;
+        }
+        @media (max-width: 600px) {
+            .control-row, .control-row-3 { grid-template-columns: 1fr; }
+        }
+        .label-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 12px;
+            color: var(--text-muted);
+            min-width: 0;
+        }
+        input[type="text"], input[type="number"], input[type="range"], input[type="file"], select {
+            background: var(--bg-dark);
+            border: 1px solid #334155;
+            color: var(--text-main);
+            padding: 7px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            outline: none;
+            width: 100%;
+            min-width: 0;
+            font-family: monospace;
+        }
+        input[type="color"] {
+            background: var(--bg-dark);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            height: 30px;
+            width: 38px;
+            padding: 2px;
+            cursor: pointer;
+        }
+        input[type="range"] {
+            padding: 4px 0;
+            accent-color: var(--accent-cyan);
+        }
+
+        .canvas-stage {
+            background: #06090f;
+            border: 1px solid #1e293b;
+            border-radius: 10px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+        #draw-canvas, #fitting-canvas, #sheet-canvas {
+            width: 100%;
+            display: block;
+            border-radius: 8px;
+            background: #090d16;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        #draw-canvas {
+            width: calc(100% - 34px);
+            max-width: 396px;
+            margin: 2px auto;
+            aspect-ratio: 1 / 1;
+            border: 2px solid rgba(0, 240, 255, 0.65);
+            cursor: crosshair;
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.14);
+        }
+        #draw-canvas.stamp-editing-border {
+            border: 2px solid var(--accent-yellow);
+            box-shadow: 0 0 20px rgba(253, 224, 71, 0.3);
+        }
+        #fitting-canvas {
+            max-width: 440px;
+            aspect-ratio: 4 / 3;
+            border: 2px solid rgba(0, 255, 136, 0.6);
+            cursor: grab;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.14);
+        }
+        #fitting-canvas:active { cursor: grabbing; }
+        #sheet-canvas {
+            max-width: 440px;
+            margin: 0 auto;
+            aspect-ratio: 210 / 297;
+            border: 1px solid rgba(192, 132, 252, 0.55);
+            background: #ffffff;
+        }
+
+        .palette-box {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .palette-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            align-items: center;
+            justify-content: center;
+        }
+        .swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .swatch.active {
+            border-color: #ffffff;
+            transform: scale(1.12);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+        }
+        .custom-hex-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            font-size: 11px;
+        }
+        .custom-hex-bar input[type="text"] {
+            width: 102px;
+            padding: 5px 7px;
+            font-size: 11px;
+        }
+
+        .btn-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px;
+        }
+        .btn-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+        }
+        .btn-grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+        }
+        @media (max-width: 540px) {
+            .btn-grid { grid-template-columns: repeat(2, 1fr); }
+            .btn-grid-3 { grid-template-columns: 1fr; }
+            .btn-grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+        .file-picker-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-dark);
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 4px 6px;
+            min-width: 0;
+            width: 100%;
+        }
+        .file-picker-btn {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            border-radius: 5px;
+            padding: 5px 9px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            white-space: nowrap;
+            flex: 0 0 auto;
+            transition: 0.15s;
+        }
+        .file-picker-btn:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+        }
+        .file-picker-name {
+            font-size: 11px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            min-width: 0;
+            flex: 1;
+        }
+        .file-picker-name.loaded {
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        .btn {
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            padding: 8px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.15s;
+            text-align: center;
+            width: 100%;
+        }
+        .btn:hover { background: var(--accent-cyan); color: var(--bg-dark); }
+        .btn.selected-tool {
+            background: rgba(0, 240, 255, 0.22);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.28);
+        }
+        .btn-green { border-color: var(--accent-green); color: var(--accent-green); }
+        .btn-green:hover { background: var(--accent-green); color: var(--bg-dark); }
+        .btn-yellow { border-color: var(--accent-yellow); color: var(--accent-yellow); }
+        .btn-yellow:hover { background: var(--accent-yellow); color: var(--bg-dark); }
+        .btn-pink { border-color: var(--accent-pink); color: var(--accent-pink); }
+        .btn-pink:hover { background: var(--accent-pink); color: var(--bg-dark); }
+        .btn-purple { border-color: var(--accent-purple); color: var(--accent-purple); }
+        .btn-purple:hover { background: var(--accent-purple); color: var(--bg-dark); }
+
+        .status-note {
+            font-size: 11px;
+            color: var(--text-muted);
+            background: #06090f;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 8px 10px;
+            line-height: 1.5;
+        }
+
+        .cyber-footer {
+            margin-top: 4px;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(6, 9, 15, 0.98));
+            border: 1px solid #1e293b;
+            border-top: 2px solid var(--accent-purple);
+            border-radius: 12px;
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+        .footer-studio {
+            font-weight: bold;
+            color: var(--accent-cyan);
+            letter-spacing: 0.6px;
+        }
+
+        .help-q {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            background: rgba(0, 240, 255, 0.08);
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-left: 4px;
+            vertical-align: middle;
+            flex: 0 0 auto;
+        }
+        .help-q:hover {
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+        }
+        .help-callout {
+            background: rgba(15, 23, 42, 0.92);
+            border-left: 3px solid var(--accent-cyan);
+            border-radius: 6px;
+            padding: 6px 9px;
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            display: none;
+        }
+        .help-callout.open {
+            display: block;
+        }
+        .ruler-pill {
+            background: #0b1120;
+            border: 1px solid #334155;
+            color: var(--text-main);
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .ruler-pill.active {
+            border-color: var(--accent-pink);
+            color: var(--accent-pink);
+            background: rgba(255, 0, 85, 0.14);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(15, 23, 42, 0.96);
+            color: var(--accent-green);
+            border: 1px solid var(--accent-green);
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            z-index: 999;
+            display: none;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+</head>
+<body>
+
+<div class="container">
+    <header class="cyber-header">
+        <div class="header-brand">
+            <div class="header-icon-box" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#00f0ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="8" cy="12" r="4"></circle>
+                    <circle cx="16" cy="12" r="4"></circle>
+                    <path d="M5 6l3-2M16 4l3 2"></path>
+                </svg>
+            </div>
+            <div>
+                <h1>DOLL・美プラ アイデカール＆試着スタジオ v9</h1>
+                <div class="header-sub">CYBER DECAL &amp; FITTING FORGE · ドール＆美少女プラモ専用アイデカール作成・300dpi実寸PDF出力</div>
+            </div>
+        </div>
+        <div class="header-meta">
+            <span class="badge">四角・三角＆スタンプ工房モード</span>
+            <span class="badge">ギッシリ面付け＆複数ページPDF</span>
+        </div>
+    </header>
+
+    <div class="grid-main">
+        <!-- 左カラム -->
+        <div class="panel">
+            <div class="panel-title">
+                <span id="editor-panel-heading">✒ 1. デカール編集スタジオ（コマ1＝左目 / コマ2＝右目）</span>
+                <span id="zoom-badge" style="color:var(--accent-green);">ZOOM: 1.0x</span>
+            </div>
+
+            <div class="frame-tabs" id="frame-tabs-row">
+                <button type="button" class="frame-tab active" id="tab-frame-0" onclick="switchFrame(0)">
+                    ① コマ1（左目 / LEFT）
+                </button>
+                <button type="button" class="frame-tab" id="tab-frame-1" onclick="switchFrame(1)">
+                    ② コマ2（右目 / RIGHT）
+                </button>
+            </div>
+
+
+
+            <!-- パーツ別レイヤー（スタンプ編集モード時は自動非表示） -->
+            <div class="layer-stack" id="layer-stack"></div>
+
+            <!-- ローカルストレージ保存＆プルダウン読込（通常編集用） -->
+            <div class="control-row-3" id="decal-vault-row">
+                <div class="label-group">
+                    <span>デカール保存名（ブラウザ保存）</span>
+                    <input type="text" id="local-save-name" value="my_eye_decal_1">
+                </div>
+                <div class="label-group">
+                    <span>保存済みデカルをプルダウン読込</span>
+                    <select id="local-decal-select" onchange="loadSavedDecalFromStorage()">
+                        <option value="">-- 保存済みデカルを選択 --</option>
+                    </select>
+                </div>
+                <div class="label-group" style="justify-content:flex-end;">
+                    <span>&nbsp;</span>
+                    <div style="display:flex; gap:4px;">
+                        <button type="button" class="btn btn-green" style="padding:7px 6px;" onclick="saveDecalToLocalStorage()">💾 ブラウザ保存</button>
+                        <button type="button" class="btn btn-pink" style="padding:7px 6px; width:auto;" onclick="deleteSelectedLocalDecal()" title="選択中の保存データを削除">🗑</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- スマホでも縦スクロールが長くなりすぎないよう、下のツール群をタブ切り替えでスマート整理 -->
+            <div class="studio-subtabs">
+                <button type="button" class="subtab-btn active" id="subtab-btn-brush" onclick="switchStudioSubtab('brush')">✒ ペン＆サイズ</button>
+                <button type="button" class="subtab-btn" id="subtab-btn-shape" onclick="switchStudioSubtab('shape')">📐 変形＆傾き</button>
+                <button type="button" class="subtab-btn" id="subtab-btn-parts" onclick="switchStudioSubtab('parts')">🧩 パーツ＆読込</button>
+                <button type="button" class="subtab-btn" id="subtab-btn-actions" onclick="switchStudioSubtab('actions')">⚡ 履歴＆反転</button>
+            </div>
+
+            <!-- タブ1: ペン＆サイズ（スライダーをボタンの上に配置＋スマホ誤スクロール防止で中央寄せ短縮） -->
+            <div class="subtab-pane active" id="subtab-pane-brush">
+                <div style="width:82%; max-width:360px; margin:0 auto; display:flex; flex-direction:column; gap:7px; padding:4px 6px; background:rgba(15, 23, 42, 0.72); border:1px solid #1e293b; border-radius:8px;">
+                    <div class="label-group" style="font-size:11px;">
+                        <span>スタンプ/ペン径 (極小〜特大): <strong id="brush-val" style="color:var(--accent-green);">8.0px</strong></span>
+                        <input type="range" id="brush-size" min="2.0" max="210.0" step="1.0" value="8.0" oninput="updateBrushLabel()">
+                    </div>
+                    <div class="label-group" style="font-size:11px;">
+                        <span>ズーム拡大: <strong id="zoom-val" style="color:var(--accent-cyan);">1.0x</strong></span>
+                        <input type="range" id="canvas-zoom" min="1.0" max="5.0" step="0.25" value="1.0" oninput="updateZoomFromSlider()">
+                    </div>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px;">
+                    <span style="font-size:11px; font-weight:bold; color:var(--accent-cyan);">
+                        <i class="fa-solid fa-pen-nib"></i> 描画ツール
+                        <span class="help-q" title="描画ツールの説明" onclick="toggleHelpBox('brush-tools-help')">?</span>
+                    </span>
+                    <div style="display:flex; gap:5px; align-items:center; flex-wrap:wrap;">
+                        <button type="button" class="ruler-pill" id="btn-ruler-circle-pull" onclick="toggleCirclePullRuler()">
+                            <i class="fa-solid fa-ruler-combined"></i> 丸を引っ張る定規: <span id="ruler-state-label">OFF</span>
+                        </button>
+                        <button type="button" class="mini-chip" id="btn-ruler-shape-mode" onclick="cycleRulerPullMode()" title="定規の引っ張り形状切替">定規: 直線/円弧</button>
+                    </div>
+                </div>
+                <div class="help-callout" id="brush-tools-help">
+                    <i class="fa-regular fa-circle-question" style="color:var(--accent-cyan);"></i>
+                    <strong>ペン・定規・流し込みの使い方：</strong> 「✏️ なめらかペン」は均一な綺麗な線、「✒ 万年筆ペン」は極細の入り抜きと速度に応じた濃淡が出る繊細なペン先、「🌫 グラデ/ぼかし」は柔らかい重ね塗り、「📏 丸を引っ張る定規」は始点（丸ハンドル）を引っ張って直線/円弧を引けます。線で囲んで閉じれば「🪣 流し込み」で内側だけを塗れます。
+                </div>
+                <div class="btn-grid-4">
+                    <button type="button" class="btn selected-tool" id="tool-pen" onclick="setTool('pen')">✏️ なめらかペン</button>
+                    <button type="button" class="btn" id="tool-freehand" onclick="setTool('freehand')">✒ 万年筆ペン</button>
+                    <button type="button" class="btn btn-yellow" id="tool-soft" onclick="setTool('soft')">🌫 グラデ/ぼかし</button>
+                    <button type="button" class="btn btn-green" id="tool-fill" onclick="setTool('fill')">🪣 流し込み</button>
+                </div>
+                <div class="btn-grid">
+                    <button type="button" class="btn btn-pink" id="tool-eraser" onclick="setTool('eraser')">🧽 消しゴム</button>
+                    <button type="button" class="btn btn-purple" id="tool-ruler" onclick="setTool('ruler')">📏 丸を引っ張る定規</button>
+                </div>
+            </div>
+
+            <!-- タブ2: 変形＆傾き -->
+            <div class="subtab-pane" id="subtab-pane-shape">
+                <div class="control-row-3">
+                    <div class="label-group">
+                        <span>スタンプ傾き角度: <strong id="stamp-rot-val" style="color:var(--accent-yellow);">0°</strong></span>
+                        <input type="range" id="stamp-rot" min="-180" max="180" step="5" value="0" oninput="updateStampRotLabel()">
+                    </div>
+                    <div class="label-group">
+                        <span>横幅倍率 (X): <strong id="stretch-x-val" style="color:var(--accent-cyan);">1.00x</strong></span>
+                        <input type="range" id="shape-stretch-x" min="0.4" max="2.5" step="0.05" value="1.0" oninput="updateShapeStretchLabels()">
+                    </div>
+                    <div class="label-group">
+                        <span>縦長倍率 (Y): <strong id="stretch-y-val" style="color:var(--accent-green);">1.00x</strong></span>
+                        <input type="range" id="shape-stretch-y" min="0.4" max="2.5" step="0.05" value="1.0" oninput="updateShapeStretchLabels()">
+                    </div>
+                </div>
+                <div class="label-group">
+                    <span>変形プリセット</span>
+                    <select id="shape-preset" onchange="applyShapeStretchPreset()">
+                        <option value="normal" selected>正円・標準 (1.0x / 1.0x)</option>
+                        <option value="tall_eye">縦長メンタマ (0.78x / 1.35x)</option>
+                        <option value="wide_oval">横長・アーモンド (1.45x / 0.72x)</option>
+                        <option value="flat_line">細長・横ライン (1.75x / 0.45x)</option>
+                    </select>
+                </div>
+                <div class="stamp-box" style="margin-top:4px;">
+                    <div class="stamp-head">
+                        <div class="stamp-title">
+                            ⭐ 図形＆スタンプ（四角・三角追加・8点変形対応）
+                        </div> <span class="help-q" title="図形＆自作スタンプの使い方" onclick="toggleHelpBox('help-stamp-box')">?</span>
+                <div class="help-callout" id="help-stamp-box"><i class="fa-regular fa-circle-question" style="color:var(--accent-cyan);"></i> <strong>図形＆自作スタンプの使い方：</strong> 丸・四角・三角・星・ハートなどの図形や、プルダウンから選んだ自作スタンプをキャンバスに呼び出せます。8点ハンドルで拡大縮小・縦横変形し、「✓ スタンプ確定」で配置します。</div>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                            <button type="button" class="mini-chip yellow-on" id="btn-toggle-stamp-editor" onclick="toggleStampEditorMode()">
+                                🎨 スタンプ編集モードへ
+                            </button>
+                            <button type="button" class="mini-chip on" id="stamp-mode-toggle" onclick="toggleStampPlacementMode()">
+                                📍 移動＆確定: ON
+                            </button>
+                        </div>
+                    </div>
+                    <div class="stamp-grid">
+                        <button type="button" class="stamp-btn" id="stbtn-circle" onclick="selectOrStampShape('circle')">● 丸/楕円</button>
+                        <button type="button" class="stamp-btn" id="stbtn-square" onclick="selectOrStampShape('square')">■ 四角</button>
+                        <button type="button" class="stamp-btn" id="stbtn-triangle" onclick="selectOrStampShape('triangle')">▲ 三角</button>
+                        <button type="button" class="stamp-btn" id="stbtn-star" onclick="selectOrStampShape('star')">★ 星</button>
+                        <button type="button" class="stamp-btn" id="stbtn-heart" onclick="selectOrStampShape('heart')">♥ ハート</button>
+                        <button type="button" class="stamp-btn" id="stbtn-bunny" onclick="selectOrStampShape('bunny')">🐰 うさぎ</button>
+                        <button type="button" class="stamp-btn" id="stbtn-diamond" onclick="selectOrStampShape('diamond')">◆ ダイヤ</button>
+                        <button type="button" class="stamp-btn" id="stbtn-cross" onclick="selectOrStampShape('cross')">✚ 十字/星芒</button>
+                    </div>
+
+                    <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                        <select id="saved-stamp-select" style="flex:1; min-width:170px; padding:9px 8px; font-size:12px;" onchange="selectSavedCustomStampFromDropdown()">
+                            <option value="" selected>-- 自作スタンプを選択してください（選ぶと即配置） --</option>
+                        </select>
+                        <button type="button" class="mini-chip on" style="padding:9px 12px; font-size:12px;" onclick="selectSavedCustomStampFromDropdown()">📌 再配置</button>
+                        <button type="button" class="mini-chip del-chip" style="padding:9px 11px; font-size:12px;" onclick="deleteSelectedCustomStamp()" title="選択中の自作スタンプを削除">🗑 削除</button>
+                    </div>
+
+                    <div class="stamp-float-bar" id="stamp-float-bar" style="display:none;">
+                        <div class="stamp-float-top">
+                            <span id="pending-stamp-label">📍 8点ハンドルで変形/移動 → 下の確定ボタン</span>
+                            <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                                <button type="button" class="mini-chip" id="stamp-pin-top-btn" style="padding:7px 10px; font-size:11px;" onclick="togglePinStampBarTop()">📌 画面上部固定</button>
+                                <button type="button" class="mini-chip yellow-on" id="stamp-outline-toggle" style="padding:7px 10px; font-size:11px;" onclick="toggleStampOutlineMode()">🔲 枠線だけ: OFF</button>
+                            </div>
+                        </div>
+                        <div class="control-row-3" style="gap:6px;">
+                            <div class="label-group" style="font-size:10px;">
+                                <span>横幅(X): <strong id="st-bar-sx-val" style="color:var(--accent-cyan);">1.00x</strong></span>
+                                <input type="range" id="st-bar-sx" min="0.25" max="3.5" step="0.05" value="1.0" oninput="onStampLocalTransformChange()">
+                            </div>
+                            <div class="label-group" style="font-size:10px;">
+                                <span>縦長(Y): <strong id="st-bar-sy-val" style="color:var(--accent-green);">1.00x</strong></span>
+                                <input type="range" id="st-bar-sy" min="0.25" max="3.5" step="0.05" value="1.0" oninput="onStampLocalTransformChange()">
+                            </div>
+                            <div class="label-group" style="font-size:10px;">
+                                <span>傾き: <strong id="st-bar-rot-val" style="color:var(--accent-yellow);">0°</strong></span>
+                                <input type="range" id="st-bar-rot" min="-180" max="180" step="5" value="0" oninput="onStampLocalTransformChange()">
+                            </div>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:8px; font-size:10px; color:var(--text-muted);" id="stamp-outline-width-row">
+                            <span style="white-space:nowrap;">枠線の太さ: <strong id="stamp-border-val" style="color:var(--accent-yellow);">4.0px</strong></span>
+                            <input type="range" id="stamp-border-width" min="1.5" max="18.0" step="0.5" value="4.0" oninput="updateStampBorderLabel()">
+                        </div>
+                        <div style="padding-top:6px; border-top:1px dashed #334155; display:flex; flex-direction:column; gap:6px;">
+                            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                                <span style="font-size:10px; font-weight:bold; color:var(--accent-purple);">🎨 このスタンプ専用グラデ</span>
+                                <button type="button" class="mini-chip" id="st-grad-enable-btn" style="padding:6px 10px; font-size:11px;" onclick="toggleStampLocalGradient()">スタンプグラデ: OFF</button>
+                            </div>
+                            <div class="control-row-3" style="gap:6px;" id="st-grad-controls-row">
+                                <div class="label-group" style="font-size:10px;">
+                                    <span>配色</span>
+                                    <select id="st-grad-mode" onchange="onStampLocalGradientChange()">
+                                        <option value="from_palette" selected>パレット色ベース</option>
+                                        <option value="two_tone_palette">パレット→明るい色</option>
+                                        <option value="blue_ocean">オーシャンブルー</option>
+                                        <option value="rose_berry">ローズベリー</option>
+                                        <option value="emerald_forest">エメラルドグリーン</option>
+                                        <option value="violet_nebula">バイオレットネビュラ</option>
+                                        <option value="amber_sunset">サンセットゴールド</option>
+                                    </select>
+                                </div>
+                                <div class="label-group" style="font-size:10px;">
+                                    <span>角度: <strong id="st-grad-ang-val" style="color:var(--accent-cyan);">0°</strong></span>
+                                    <input type="range" id="st-grad-ang" min="-180" max="180" step="15" value="0" oninput="onStampLocalGradientChange()">
+                                </div>
+                                <div class="label-group" style="font-size:10px;">
+                                    <span>中間点: <strong id="st-grad-mid-val" style="color:var(--accent-green);">0.55</strong></span>
+                                    <input type="range" id="st-grad-mid" min="0.20" max="0.85" step="0.05" value="0.55" oninput="onStampLocalGradientChange()">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 黄色枠の一番下（パレットに近い位置）に大きめの確定＆取消ボタンを配置 -->
+                        <div style="display:grid; grid-template-columns: 2fr 1fr; gap:8px; padding-top:6px; border-top:1px solid rgba(253,224,71,0.35);">
+                            <button type="button" class="btn btn-green" style="padding:10px 12px; font-size:13px;" onclick="confirmPendingStamp()">✓ スタンプ確定（配置）</button>
+                            <button type="button" class="btn btn-pink" style="padding:10px 10px; font-size:12px;" onclick="cancelPendingStamp()">✕ 取消</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <!-- タブ3: パーツ＆読込 + 目のグラデーション調整 -->
+            <div class="subtab-pane" id="subtab-pane-parts">
+                <div class="control-row-3">
+                    <div class="label-group">
+                        <span>現コマへデカール画像を読込</span>
+                        <div class="file-picker-wrap">
+                            <button type="button" class="file-picker-btn" onclick="document.getElementById('decal-file-input').click()">📁 画像選択</button>
+                            <span class="file-picker-name" id="decal-file-name">未選択</span>
+                            <input type="file" id="decal-file-input" accept="image/*" style="display:none;" onchange="handleDecalUpload(event)">
+                        </div>
+                    </div>
+                    <div class="label-group">
+                        <span>点線ガイドレイヤー</span>
+                        <select id="guide-mode" onchange="renderEditorView()">
+                            <option value="eye_brow" selected>瞳＆眉の点線ガイド表示</option>
+                            <option value="grid_only">薄い方眼ガイドのみ</option>
+                            <option value="blank">完全まっさら (ガイドなし)</option>
+                        </select>
+                    </div>
+                    <div class="label-group">
+                        <span>現コマへのパーツ読込</span> <span class="help-q" title="パーツ組合せ＆グラデーション" onclick="toggleHelpBox('help-parts-load')">?</span>
+                <div class="help-callout" id="help-parts-load"><i class="fa-regular fa-circle-question" style="color:var(--accent-cyan);"></i> <strong>パーツ組合せ＆グラデーション：</strong> 完全まっさら（白紙）や各種瞳セット・眉・虹彩パーツを読み込めます。下の「内側グラデーション」では塗った中身だけにグラデーションを適用できます。</div>
+                        <select id="part-combo-select" onchange="applyPartComboToCurrentFrame()">
+                            <option value="" selected>-- パーツ組合せを選ぶ --</option>
+                            <option value="blank">完全まっさら（白紙から選ぶ）</option>
+                            <option value="blue_open">青系 開眼セット（左右専用向き）</option>
+                            <option value="pink_cute">ローズ系 開眼セット（左右専用向き）</option>
+                            <option value="emerald_mint">エメラルド/ミント 開眼セット</option>
+                            <option value="violet_galaxy">バイオレット/銀河 開眼セット</option>
+                            <option value="amber_gold">アンバー/ゴールド 開眼セット</option>
+                            <option value="palette_custom">🎨 パレット選択色でグラデ生成</option>
+                            <option value="wink_close">ウインク／片目閉じ線</option>
+                            <option value="brow_only">眉毛パーツだけ読込</option>
+                            <option value="iris_only">メンタマ（虹彩・瞳孔）だけ読込</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 目のグラデーション色＆向き・グラデ調整コントロール -->
+                <div style="margin-top:4px; padding-top:8px; border-top:1px dashed #334155; display:flex; flex-direction:column; gap:7px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                        <span style="font-size:11px; font-weight:bold; color:var(--accent-cyan);">
+                            🌈 内側グラデーション（書き目・スタンプ・虹彩の中身だけグラデ化）
+                        </span>
+                        <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                            <button type="button" class="mini-chip on" onclick="applyGradientToCurrentIris()">✨ 今描いた中身にグラデ適用</button>
+                            <button type="button" class="mini-chip" onclick="applyGradientToBothEyes()">👀 両目に一括グラデ適用</button>
+                        </div>
+                    </div>
+                    <div class="control-row-3">
+                        <div class="label-group">
+                            <span>グラデ配色（ここで選ぶ！）</span>
+                            <select id="eye-grad-mode" onchange="onEyeGradientSettingsChange()">
+                                <option value="from_palette" selected>🎨 選んだパレット色ベース</option>
+                                <option value="two_tone_palette">🎨 パレット色 → 明るい色変化</option>
+                                <option value="blue_ocean">🌊 オーシャンブルー</option>
+                                <option value="rose_berry">🌸 ローズベリー</option>
+                                <option value="emerald_forest">🌿 エメラルドグリーン</option>
+                                <option value="violet_nebula">🔮 バイオレットネビュラ</option>
+                                <option value="amber_sunset">🌅 サンセットゴールド</option>
+                            </select>
+                        </div>
+                        <div class="label-group">
+                            <span>グラデ角度: <strong id="grad-angle-val" style="color:var(--accent-cyan);">0°</strong></span>
+                            <input type="range" id="eye-grad-angle" min="-180" max="180" step="15" value="0" oninput="onEyeGradientSettingsChange()">
+                        </div>
+                        <div class="label-group">
+                            <span>グラデ中間点: <strong id="grad-mid-val" style="color:var(--accent-green);">0.55</strong></span>
+                            <input type="range" id="grad-mid-val-slider" style="display:none;" value="0.55">
+                            <input type="range" id="eye-grad-mid" min="0.20" max="0.85" step="0.05" value="0.55" oninput="onEyeGradientSettingsChange()">
+                        </div>
+                    </div>
+                    <div style="font-size:10px; color:#94a3b8;">
+                        ※ グラデ配色を選んだあと「✨ 今描いた中身にグラデ適用」を押すと、書き目・スタンプ・虹彩の塗られている内側だけにグラデーションが入ります。
+                    </div>
+                </div>
+            </div>
+
+            <!-- タブ4: 履歴＆反転 -->
+            <div class="subtab-pane" id="subtab-pane-actions">
+                <div class="btn-grid-3">
+                    <button type="button" class="btn btn-green" onclick="undoActiveLayer()">↩ 1手戻す(Undo)</button>
+                    <button type="button" class="btn" onclick="copyWholeFrameMirrored()">⇄ 反対コマへ反転</button>
+                    <button type="button" class="btn btn-purple" onclick="resetCanvasPanZoom()">🎯 ズーム＆位置リセット</button>
+                </div>
+            </div>
+
+            <div class="canvas-stage">
+                <!-- スタンプ編集モード時：エディターの真上に保存・外部読込・戻る・ペン/定規/流し込みを集約 -->
+                <div id="stamp-top-controls" style="display:none; width:100%; background:linear-gradient(135deg, rgba(253, 224, 71, 0.14), rgba(15, 23, 42, 0.96)); border:1px solid var(--accent-yellow); border-radius:8px; padding:10px; flex-direction:column; gap:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                        <span style="font-size:12px; font-weight:bold; color:var(--accent-yellow);">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> スタンプ編集（エディター直結）
+                            <span class="help-q" title="スタンプ編集の説明" onclick="toggleHelpBox('stamp-top-help')">?</span>
+                        </span>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="mini-chip on" style="padding:8px 12px; font-size:12px; font-weight:bold;" onclick="confirmAndSaveCustomStamp()">✓ 確定＆保存</button>
+                            <button type="button" class="mini-chip on" style="padding:8px 12px; font-size:12px; font-weight:bold;" onclick="placeSavedStampOntoEyeDirectly()">✨ 今の目に配置</button>
+                            <button type="button" class="mini-chip" style="padding:8px 11px; font-size:12px;" onclick="clearStampEditorCanvas()">🧹 白紙</button>
+                            <button type="button" class="mini-chip del-chip" style="padding:8px 12px; font-size:12px; font-weight:bold;" onclick="exitStampEditorMode()">↩ 目の編集に戻る</button>
+                        </div>
+                    </div>
+                    <div class="help-callout" id="stamp-top-help">
+                        <i class="fa-regular fa-circle-question" style="color:var(--accent-cyan);"></i>
+                        スタンプ保存・外部画像読込・目の編集に戻るボタン・ペン/定規/流し込みをエディター真上にまとめています。間違えたら下の「↩ アンドゥ / ↪ リドゥ」で戻せます。
+                    </div>
+                    <div class="control-row-3" style="gap:6px;">
+                        <div class="label-group" style="font-size:11px;">
+                            <span>スタンプ保存名</span>
+                            <input type="text" id="custom-stamp-name" value="my_stamp_1">
+                        </div>
+                        <div class="label-group" style="font-size:11px;">
+                            <span>外部スタンプ画像を読込</span>
+                            <div class="file-picker-wrap">
+                                <button type="button" class="file-picker-btn" onclick="document.getElementById('stamp-img-import').click()">📁 画像選択</button>
+                                <span class="file-picker-name" id="stamp-file-name">未選択</span>
+                                <input type="file" id="stamp-img-import" accept="image/*" style="display:none;" onchange="importImageToStampEditor(event)">
+                            </div>
+                        </div>
+                        <div class="label-group" style="font-size:11px; justify-content:flex-end;">
+                            <span>&nbsp;</span>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" class="btn btn-yellow" style="padding:9px 8px; font-size:12px;" onclick="confirmAndSaveCustomStamp()">✓ 確定＆保存</button>
+                                <button type="button" class="btn btn-purple" style="padding:9px 10px; font-size:12px; width:auto;" onclick="exportCustomStampPng()">PNG</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap:6px; align-items:center;">
+                        <button type="button" class="mini-chip on" id="st-ed-pen" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="setTool('pen')">✏️ なめらか</button>
+                        <button type="button" class="mini-chip" id="st-ed-soft" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="setTool('soft')">🌫 グラデ</button>
+                        <button type="button" class="mini-chip" id="st-ed-free" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="setTool('freehand')">✒ 万年筆ペン</button>
+                        <button type="button" class="mini-chip" id="st-ed-ruler" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="setTool('ruler')">📏 丸定規</button>
+                        <button type="button" class="mini-chip" id="st-ed-fill" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="setTool('fill')">🪣 流し込み</button>
+                        <button type="button" class="mini-chip" id="st-ed-eraser" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="setTool('eraser')">🧽 消しゴム</button>
+                        <button type="button" class="mini-chip" style="padding:9px 8px; font-size:12px; font-weight:bold;" onclick="cycleRulerPullMode()">定規: 直線/円弧</button>
+                    </div>
+                </div>
+
+                <canvas id="draw-canvas" width="512" height="512"></canvas>
+
+                <!-- パレット＋#HEX入力＆マイカラーパレット保存＋大きめアンドゥ/リドゥ -->
+                <div class="palette-box">
+                    <div class="palette-row" id="palette-row"></div>
+                    <div class="custom-hex-bar" style="gap:7px;">
+                        <span style="color:var(--text-muted);">#HEX:</span>
+                        <input type="text" id="hex-code-input" value="#111827" maxlength="7" placeholder="#ff0055" style="padding:7px 8px; font-size:12px;" onchange="applyHexInput(this.value)" onkeydown="if(event.key==='Enter') applyHexInput(this.value)">
+                        <button type="button" class="mini-chip" style="padding:8px 12px; font-size:12px; font-weight:bold;" onclick="applyHexInput(document.getElementById('hex-code-input').value)">適用</button>
+                        <button type="button" class="mini-chip on" style="padding:8px 12px; font-size:12px; font-weight:bold;" onclick="saveCurrentColorToPalette()">＋ パレット保存</button>
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; width:100%; margin-top:2px;">
+                        <button type="button" class="btn btn-green" style="padding:10px 12px; font-size:13px;" onclick="undoActiveLayer()" title="1手戻す（アンドゥ）">↩ アンドゥ（1手戻す）</button>
+                        <button type="button" class="btn" style="padding:10px 12px; font-size:13px;" onclick="redoActiveLayer()" title="やり直す（リドゥ）">↪ リドゥ（やり直す）</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右カラム: ドール試着ビュー ＋ 実寸mm面付けシート -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>🧸 2. ドール＆プラモ試着ビュー（左右間隔・吊り目/垂れ目対称チルト対応）</span> <span class="help-q" title="試着ビューの使い方" onclick="toggleHelpBox('help-fitting-view')">?</span>
+                <div class="help-callout" id="help-fitting-view"><i class="fa-regular fa-circle-question" style="color:var(--accent-cyan);"></i> <strong>試着ビューの使い方：</strong> ドールや美プラの顔写真を読み込み、指やマウスでデカールをドラッグ移動できます。左右間隔や吊り目/垂れ目チルト、サイズ倍率も調整可能です。</div>
+                <span style="color:var(--accent-yellow);">PHOTO FITTING</span>
+            </div>
+
+            <div class="control-row">
+                <div class="label-group">
+                    <span>ドール/キット写真をアップロード</span>
+                    <div class="file-picker-wrap">
+                        <button type="button" class="file-picker-btn" onclick="document.getElementById('bg-file-input').click()">📁 写真選択</button>
+                        <span class="file-picker-name" id="bg-file-name">未選択</span>
+                        <input type="file" id="bg-file-input" accept="image/*" style="display:none;" onchange="handleBgUpload(event)">
+                    </div>
+                </div>
+                <div class="label-group">
+                    <span>位置調整ターゲット（斜め顔対応）</span>
+                    <select id="fit-target" onchange="renderFittingCanvas()">
+                        <option value="both" selected>両目セット同時移動（基準）</option>
+                        <option value="left">コマ1（左目）だけ個別移動</option>
+                        <option value="right">コマ2（右目）だけ個別移動</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="canvas-stage">
+                <canvas id="fitting-canvas" width="440" height="330"></canvas>
+                <div class="control-row-3" style="width:100%;">
+                    <div class="label-group">
+                        <span>サイズ倍率: <span id="fit-scale-val">1.00x</span></span>
+                        <input type="range" id="fit-scale" min="0.25" max="3.0" step="0.05" value="1.0" oninput="renderFittingCanvas()">
+                    </div>
+                    <div class="label-group">
+                        <span>左右目間隔: <span id="fit-gap-val">0.62x</span></span>
+                        <input type="range" id="fit-gap" min="0.15" max="2.0" step="0.02" value="0.62" oninput="renderFittingCanvas()">
+                    </div>
+                    <div class="label-group">
+                        <span>吊り目/垂れ目チルト: <span id="fit-rot-val">0°</span></span>
+                        <input type="range" id="fit-rot" min="-45" max="45" step="1" value="0" oninput="renderFittingCanvas()">
+                    </div>
+                </div>
+            </div>
+
+            <div class="btn-grid-3">
+                <button type="button" class="btn btn-green" onclick="resetFittingTransform()">↺ 位置・角度リセット</button>
+                <button type="button" class="btn btn-yellow" onclick="clearBgPhoto()">🖼 背景写真クリア</button>
+                <button type="button" class="btn btn-purple" onclick="exportFittingSnapshot()">📸 試着スクショ保存</button>
+            </div>
+
+            <div class="panel-title" style="margin-top:2px;">
+                <span>📐 3. 印刷用 実寸mm面付けシート（空白ゼロぎっしり敷き詰め＆PDF対応）</span> <span class="help-q" title="実寸mm面付けシートの使い方" onclick="toggleHelpBox('help-mm-sheet')">?</span>
+                <div class="help-callout" id="help-mm-sheet"><i class="fa-regular fa-circle-question" style="color:var(--accent-cyan);"></i> <strong>実寸mm面付けシートの使い方：</strong> 基準mmと用紙サイズ（A4・ハガキ・L判・2L判・A5・B5）を指定すると、ペアをぎっしり面付けします。高精細PNGや複数ページPDF、X共有、印刷に対応しています。</div>
+                <span id="mm-info" style="color:var(--accent-purple);">7.0mm 基準</span>
+            </div>
+
+            <div class="control-row-3">
+                <div class="label-group">
+                    <span>作品名</span>
+                    <input type="text" id="decal-title" value="doll_bipla_eye_v9">
+                </div>
+                <div class="label-group">
+                    <span>基準実寸幅 (mm)</span>
+                    <input type="number" id="decal-mm" value="7.0" min="1.5" max="60.0" step="0.5" onchange="updateSheetPreview()">
+                </div>
+                <div class="label-group">
+                    <span>サイズ展開モード</span>
+                    <select id="sheet-size-mode" onchange="updateSheetPreview()">
+                        <option value="1_type" selected>1サイズ集中（目玉・指定mmだけで全面埋め）</option>
+                        <option value="3_types">3サイズ展開 (-0.5 / 基準 / +0.5mm)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-row">
+                <div class="label-group">
+                    <span>用紙サイズ（多彩な規格に対応）</span>
+                    <select id="paper-size" onchange="updateSheetPreview()">
+                        <option value="A4" selected>A4 (210 × 297 mm)</option>
+                        <option value="POSTCARD">ハガキ (100 × 148 mm)</option>
+                        <option value="L_PHOTO">L判写真用紙 (89 × 127 mm)</option>
+                        <option value="2L_PHOTO">2L判写真用紙 (127 × 178 mm)</option>
+                        <option value="A5">A5 (148 × 210 mm)</option>
+                        <option value="B5">B5 (182 × 257 mm)</option>
+                    </select>
+                </div>
+                <div class="label-group">
+                    <span>PDF出力ページ数（複数ページ一括PDF）</span>
+                    <input type="number" id="pdf-page-count" value="1" min="1" max="10" step="1">
+                </div>
+            </div>
+
+            <canvas id="sheet-canvas" width="420" height="594"></canvas>
+
+            <div class="btn-grid">
+                <button type="button" class="btn btn-purple" onclick="exportSheetPng()">🖨 面付けシートPNG保存</button>
+                <button type="button" class="btn btn-green" onclick="exportSheetPdf()">📄 実寸PDF保存（複数ページ対応）</button>
+            </div>
+            <div class="btn-grid-3">
+                <button type="button" class="btn" onclick="exportSingleDecalPng()">💎 現コマ合成PNG保存</button>
+                <button type="button" class="btn btn-yellow" onclick="shareSheetImage()">📤 X共有(フリー素材化)</button>
+                <button type="button" class="btn btn-pink" onclick="printSheetDirect()">🖨 Webプリント印刷</button>
+            </div>
+
+            <div class="status-note">
+                <strong>💡 v9 新機能ガイド：</strong><br>
+                ・<strong>四角（■）・三角（▲）追加＆スタンプ編集モード</strong>：「🎨 スタンプ編集モードへ」を押すと目のキャンバスが裏側に退避して真っさら＆ズーム状態になり、オリジナルスタンプを描いて「✓ 確定＆保存」でブラウザ保存＆PNG保存・プルダウン呼出しができます。<br>
+                ・<strong>面付けシートの空白ゼロ＆サイズ切替</strong>：「3サイズ展開」と「1サイズ集中」を選べ、用紙の下端までペアをぎっしり自動敷き詰めします。L判・2L判・ハガキ・A5・B5・A4に対応！<br>
+                ・<strong>実寸PDF（ページ数指定可）・Web Share・Webプリント</strong>：インストール不要の純粋JS PDF生成（1〜10ページ指定可）やスマホ共有メニュー、ブラウザ印刷に直接送れます。
+            </div>
+        </div>
+    </div>
+
+    <footer class="cyber-footer">
+        <div>
+            <span class="footer-studio">HONDA-OSAMU STUDIO // DOLL・美プラ DECAL &amp; FITTING LAB v9</span> · スタンプ編集モード・四角/三角・ぎっしり面付け・PDF＆Web Share対応
+        </div>
+        <div>
+            <button type="button" class="btn" style="width:auto; padding:6px 12px;" onclick="window.scrollTo({ top: 0, behavior: 'smooth' });">⬆ TOPへ戻る</button>
+        </div>
+    </footer>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    const CANVAS_RES = 512;
+    const DEFAULT_PALETTE = [
+        '#111827', '#3b2314', '#6b3e26', '#f8fafc',
+        '#00f0ff', '#2563eb', '#7c3aed', '#ec4899',
+        '#ff0055', '#10b981', '#f59e0b', '#94a3b8'
+    ];
+    const STORAGE_PALETTE_KEY = 'osamu_decal_custom_palette_v9';
+    const STORAGE_DECALS_KEY = 'osamu_decal_saved_vault_v9';
+    const STORAGE_STAMPS_KEY = 'osamu_custom_stamps_vault_v9';
+
+    const PAPER_SPECS = {
+        A4: { label: 'A4', wMm: 210, hMm: 297, baseW: 420, baseH: 594 },
+        POSTCARD: { label: 'ハガキ', wMm: 100, hMm: 148, baseW: 400, baseH: 592 },
+        L_PHOTO: { label: 'L判', wMm: 89, hMm: 127, baseW: 356, baseH: 508 },
+        '2L_PHOTO': { label: '2L判', wMm: 127, hMm: 178, baseW: 381, baseH: 534 },
+        A5: { label: 'A5', wMm: 148, hMm: 210, baseW: 414, baseH: 588 },
+        B5: { label: 'B5', wMm: 182, hMm: 257, baseW: 400, baseH: 565 }
+    };
+
+    const LAYER_DEFS = [
+        { key: 'iris', name: 'L1: メンタマ（虹彩・瞳孔）' },
+        { key: 'lash', name: 'L2: 目尻・まつ毛・アイライン' },
+        { key: 'brow', name: 'L3: 眉毛・ハイライト・装飾' }
+    ];
+
+    const frames = [null, null];
+    let activeFrameIdx = 0;
+    let activeLayerIdx = 0;
+
+    // スタンプ編集モード用の裏側退避＆専用キャンバス
+    let isStampEditorMode = false;
+    let savedEyeZoom = 1.0;
+    let savedEyePan = { x: 0, y: 0 };
+    const stampEditorCanvas = document.createElement('canvas');
+    stampEditorCanvas.width = CANVAS_RES;
+    stampEditorCanvas.height = CANVAS_RES;
+    const stampEditorCtx = stampEditorCanvas.getContext('2d');
+    let stampEditorHistory = [];
+    let stampEditorRedoStack = [];
+    let activeCustomStampImg = null;
+    let activeCustomStampName = '';
+
+    let currentTool = 'pen';
+    let activeColor = '#111827';
+    let customPalette = [];
+    let zoomLevel = 1.0;
+    let panX = 0;
+    let panY = 0;
+
+    let manualConfirmStampMode = true;
+    let pendingStamp = null; // { shape, x, y, scale, dragging, resizing }
+    let stampOutlineOnly = false;
+
+    const activePointers = new Map();
+    let isDrawingStroke = false;
+    let lastDrawPt = null;
+    let pinchStartDist = null;
+    let pinchStartZoom = 1.0;
+    let pinchStartMid = null;
+    let pinchStartPan = null;
+
+    let bgImage = null;
+    let fitCenter = { x: 220, y: 165 };
+    let fitLeftOffset = { x: 0, y: 0 };
+    let fitRightOffset = { x: 0, y: 0 };
+    let fitDragging = false;
+    let fitDragStart = null;
+
+    function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    function getStamp() {
+        const d = new Date();
+        const p = n => String(n).padStart(2, '0');
+        return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
+    }
+
+    function createFrameState() {
+        return LAYER_DEFS.map(def => {
+            const c = document.createElement('canvas');
+            c.width = CANVAS_RES;
+            c.height = CANVAS_RES;
+            const ctx = c.getContext('2d');
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            const strokeMaskCanvas = document.createElement('canvas');
+            strokeMaskCanvas.width = CANVAS_RES;
+            strokeMaskCanvas.height = CANVAS_RES;
+            const strokeMaskCtx = strokeMaskCanvas.getContext('2d');
+            return {
+                key: def.key,
+                name: def.name,
+                visible: true,
+                canvas: c,
+                ctx: ctx,
+                strokeMaskCanvas: strokeMaskCanvas,
+                strokeMaskCtx: strokeMaskCtx,
+                hasCurrentStrokeMask: false,
+                history: [],
+                redoStack: []
+            };
+        });
+    }
+
+    function getCurrentLayers() {
+        return frames[activeFrameIdx];
+    }
+
+    function initFrames() {
+        frames[0] = createFrameState();
+        frames[1] = createFrameState();
+    }
+
+    function switchStudioSubtab(tabName) {
+        const tabs = ['brush', 'shape', 'parts', 'actions'];
+        tabs.forEach(t => {
+            const btn = document.getElementById(`subtab-btn-${t}`);
+            const pane = document.getElementById(`subtab-pane-${t}`);
+            if (btn) btn.classList.toggle('active', t === tabName);
+            if (pane) pane.classList.toggle('active', t === tabName);
+        });
+    }
+
+    // ==================== STAMP EDITOR MODE (専用キャンバス＆退避切替) ====================
+    function toggleStampEditorMode() {
+        if (isStampEditorMode) {
+            exitStampEditorMode();
+        } else {
+            enterStampEditorMode();
+        }
+    }
+
+    function enterStampEditorMode() {
+        if (isStampEditorMode) return;
+        isStampEditorMode = true;
+        pendingStamp = null;
+        updateStampFloatBar();
+        updateStampButtonHighlight();
+
+        // 今の目のズーム・パンを退避し、スタンプ編集は拡大ズーム状態でスタート
+        savedEyeZoom = zoomLevel;
+        savedEyePan = { x: panX, y: panY };
+        zoomLevel = 2.0;
+        panX = 0;
+        panY = 0;
+        document.getElementById('canvas-zoom').value = '2.0';
+        document.getElementById('zoom-val').textContent = '2.0x';
+        document.getElementById('zoom-badge').textContent = 'ZOOM: 2.0x';
+
+        document.getElementById('editor-panel-heading').textContent = '🎨 スタンプ編集工房（真っさらキャンバスでスタンプ作成＆保存）';
+        document.getElementById('frame-tabs-row').style.display = 'none';
+        document.getElementById('layer-stack').style.display = 'none';
+        document.getElementById('decal-vault-row').style.display = 'none';
+        const topCtrl = document.getElementById('stamp-top-controls');
+        if (topCtrl) topCtrl.style.display = 'flex';
+        document.getElementById('draw-canvas').classList.add('stamp-editing-border');
+
+        const toggleBtn = document.getElementById('btn-toggle-stamp-editor');
+        toggleBtn.textContent = '👁 目の編集へ戻る';
+        toggleBtn.classList.add('on');
+
+        renderEditorView();
+        showToast('スタンプ編集モード開始！目の絵は裏に退避し、2.0xズームで作成できます');
+    }
+
+    function exitStampEditorMode() {
+        if (!isStampEditorMode) return;
+        isStampEditorMode = false;
+        pendingStamp = null;
+        updateStampFloatBar();
+        updateStampButtonHighlight();
+
+        // 目のズーム・パンを復元
+        zoomLevel = savedEyeZoom;
+        panX = savedEyePan.x;
+        panY = savedEyePan.y;
+        document.getElementById('canvas-zoom').value = String(zoomLevel);
+        document.getElementById('zoom-val').textContent = `${zoomLevel.toFixed(1)}x`;
+        document.getElementById('zoom-badge').textContent = `ZOOM: ${zoomLevel.toFixed(1)}x`;
+
+        document.getElementById('editor-panel-heading').textContent = '✒ 1. デカール編集スタジオ（コマ1＝左目 / コマ2＝右目）';
+        document.getElementById('frame-tabs-row').style.display = 'grid';
+        document.getElementById('layer-stack').style.display = 'flex';
+        document.getElementById('decal-vault-row').style.display = 'grid';
+        const topCtrl = document.getElementById('stamp-top-controls');
+        if (topCtrl) topCtrl.style.display = 'none';
+        document.getElementById('draw-canvas').classList.remove('stamp-editing-border');
+
+        const toggleBtn = document.getElementById('btn-toggle-stamp-editor');
+        toggleBtn.textContent = '🎨 スタンプ編集モードへ';
+        toggleBtn.classList.remove('on');
+
+        renderLayerStackUI();
+        renderEditorView();
+        showToast('通常デカール編集（目の編集）に戻りました');
+    }
+
+    function pushStampEditorHistory() {
+        try {
+            if (stampEditorHistory.length >= 25) stampEditorHistory.shift();
+            stampEditorHistory.push(stampEditorCtx.getImageData(0, 0, CANVAS_RES, CANVAS_RES));
+            stampEditorRedoStack = [];
+        } catch (_) {}
+    }
+
+    function clearStampEditorCanvas() {
+        pushStampEditorHistory();
+        stampEditorCtx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+        renderEditorView();
+        showToast('スタンプ編集キャンバスを真っさらにしました');
+    }
+
+    function importImageToStampEditor(e) {
+        const inputEl = e && e.target ? e.target : document.getElementById('stamp-img-import');
+        const file = inputEl && inputEl.files && inputEl.files[0];
+        if (!file) return;
+        setPickerFileName('stamp-file-name', file.name);
+        if (!isStampEditorMode) {
+            enterStampEditorMode();
+        }
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+                pushStampEditorHistory();
+                stampEditorCtx.save();
+                stampEditorCtx.globalCompositeOperation = 'source-over';
+                stampEditorCtx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+                const ratio = Math.min(CANVAS_RES / Math.max(1, img.width), CANVAS_RES / Math.max(1, img.height)) * 0.85;
+                const dw = img.width * ratio;
+                const dh = img.height * ratio;
+                stampEditorCtx.drawImage(img, (CANVAS_RES - dw) / 2, (CANVAS_RES - dh) / 2, dw, dh);
+                stampEditorCtx.restore();
+                activeCustomStampImg = img;
+                const baseName = (file.name || 'imported_stamp').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9_-]/g, '_') || 'imported_stamp';
+                const nameInput = document.getElementById('custom-stamp-name');
+                if (nameInput) nameInput.value = baseName;
+                activeCustomStampName = baseName;
+                renderEditorView();
+                showToast(`外部画像「${file.name}」を読み込みました！「✓ 確定＆保存」で保存できます`);
+            };
+            img.onerror = () => {
+                showToast('画像ファイルの読み込みに失敗しました（対応形式の画像を選択してください）');
+            };
+            img.src = ev.target.result;
+        };
+        reader.onerror = () => {
+            showToast('ファイルの読み取り中にエラーが発生しました');
+        };
+        reader.readAsDataURL(file);
+        if (inputEl) inputEl.value = '';
+    }
+
+    function loadSavedStampsVault() {
+        try {
+            const raw = localStorage.getItem(STORAGE_STAMPS_KEY);
+            const obj = raw ? JSON.parse(raw) : {};
+            return obj && typeof obj === 'object' ? obj : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function refreshSavedStampsDropdown(selectName = '') {
+        const sel = document.getElementById('saved-stamp-select');
+        const vault = loadSavedStampsVault();
+        const names = Object.keys(vault);
+        sel.innerHTML = '<option value="" selected>-- 自作スタンプを選択してください（選ぶと即配置） --</option>';
+        names.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = `★ ${name}`;
+            sel.appendChild(opt);
+        });
+        sel.value = '';
+    }
+
+    function confirmAndSaveCustomStamp() {
+        if (pendingStamp) {
+            const { shape, x, y } = pendingStamp;
+            pendingStamp = null;
+            updateStampFloatBar();
+            updateStampButtonHighlight();
+            pushStampEditorHistory();
+            const radius = getStampRadius();
+            const rotDeg = parseInt(document.getElementById('stamp-rot').value, 10) || 0;
+            const sx = parseFloat(document.getElementById('shape-stretch-x').value) || 1.0;
+            const sy = parseFloat(document.getElementById('shape-stretch-y').value) || 1.0;
+            drawShapePathOnContext(stampEditorCtx, shape, x, y, radius, rotDeg, sx, sy);
+            renderEditorView();
+        }
+
+        const rawName = (document.getElementById('custom-stamp-name').value || '').trim();
+        const name = rawName || `stamp_${getStamp()}`;
+        const dataUrl = stampEditorCanvas.toDataURL('image/png');
+        const vault = loadSavedStampsVault();
+        vault[name] = { savedAt: Date.now(), dataUrl };
+
+        try {
+            localStorage.setItem(STORAGE_STAMPS_KEY, JSON.stringify(vault));
+            refreshSavedStampsDropdown(name);
+            const img = new Image();
+            img.onload = () => {
+                activeCustomStampImg = img;
+                activeCustomStampName = name;
+            };
+            img.src = dataUrl;
+            showToast(`スタンプ「${name}」を確定＆ブラウザ保存しました！`);
+        } catch (_) {
+            showToast('保存容量の上限に達しました。不要なスタンプを削除してください');
+        }
+    }
+
+    function exportCustomStampPng() {
+        const rawName = (document.getElementById('custom-stamp-name').value || '').trim() || 'custom_stamp';
+        downloadCanvas(stampEditorCanvas, `stamp_${rawName}`);
+        showToast(`スタンプ「${rawName}」を透過PNG保存しました！`);
+    }
+
+    function selectSavedCustomStampFromDropdown() {
+        const sel = document.getElementById('saved-stamp-select');
+        const name = sel.value;
+        if (!name) return;
+        const vault = loadSavedStampsVault();
+        const item = vault[name];
+        if (!item || !item.dataUrl) {
+            showToast('スタンプデータが見つかりませんでした');
+            return;
+        }
+
+        document.getElementById('custom-stamp-name').value = name;
+        const img = new Image();
+        img.onload = () => {
+            activeCustomStampImg = img;
+            activeCustomStampName = name;
+            if (isStampEditorMode) {
+                pushStampEditorHistory();
+                stampEditorCtx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+                stampEditorCtx.drawImage(img, 0, 0, CANVAS_RES, CANVAS_RES);
+                renderEditorView();
+                showToast(`スタンプ「${name}」を編集キャンバスに読み込みました！`);
+            } else {
+                // ブラシサイズが小さすぎると見えないことがあるため、最低でも扱いやすいサイズを確保
+                const bSlider = document.getElementById('brush-size');
+                if (bSlider && parseFloat(bSlider.value) < 28) {
+                    bSlider.value = '48';
+                    updateBrushLabel();
+                }
+                manualConfirmStampMode = true;
+                const tBtn = document.getElementById('stamp-mode-toggle');
+                if (tBtn) {
+                    tBtn.classList.add('on');
+                    tBtn.textContent = '📍 移動＆確定: ON';
+                }
+                pendingStamp = {
+                    shape: 'custom_saved',
+                    x: CANVAS_RES / 2,
+                    y: 256,
+                    scale: 1.0,
+                    stretchX: parseFloat(document.getElementById('shape-stretch-x').value) || 1.0,
+                    stretchY: parseFloat(document.getElementById('shape-stretch-y').value) || 1.0,
+                    rotDeg: parseInt(document.getElementById('stamp-rot').value, 10) || 0,
+                    gradEnabled: false,
+                    gradMode: 'from_palette',
+                    gradAngle: 0,
+                    gradMid: 0.55,
+                    dragging: false,
+                    resizing: false,
+                    handleMode: null
+                };
+                updateStampFloatBar();
+                updateStampButtonHighlight();
+                renderEditorView();
+                showToast(`スタンプ「${name}」を表示しました！位置を調整して「✓ スタンプ確定」を押してください`);
+            }
+        };
+        img.onerror = () => {
+            showToast('スタンプ画像の読み込みに失敗しました');
+        };
+        img.src = item.dataUrl;
+    }
+
+    function placeSavedStampOntoEyeDirectly() {
+        const dataUrl = stampEditorCanvas.toDataURL('image/png');
+        const name = (document.getElementById('custom-stamp-name').value || '').trim() || 'custom_stamp';
+        const img = new Image();
+        img.onload = () => {
+            activeCustomStampImg = img;
+            activeCustomStampName = name;
+            exitStampEditorMode();
+            selectOrStampShape('custom_saved');
+        };
+        img.src = dataUrl;
+    }
+
+    function deleteSelectedCustomStamp() {
+        const sel = document.getElementById('saved-stamp-select');
+        const name = sel.value || (document.getElementById('custom-stamp-name').value || '').trim();
+        if (!name) {
+            showToast('削除する自作スタンプをプルダウンから選択してください');
+            return;
+        }
+        const vault = loadSavedStampsVault();
+        if (!vault[name]) {
+            showToast('該当するスタンプが見つかりません');
+            return;
+        }
+        delete vault[name];
+        localStorage.setItem(STORAGE_STAMPS_KEY, JSON.stringify(vault));
+        if (activeCustomStampName === name) {
+            activeCustomStampImg = null;
+            activeCustomStampName = '';
+        }
+        refreshSavedStampsDropdown('');
+        showToast(`自作スタンプ「${name}」を削除しました`);
+    }
+
+    function switchFrame(fIdx) {
+        if (isStampEditorMode) exitStampEditorMode();
+        activeFrameIdx = fIdx;
+        activeLayerIdx = 0;
+        pendingStamp = null;
+        updateStampFloatBar();
+        updateStampButtonHighlight();
+        document.getElementById('tab-frame-0').classList.toggle('active', fIdx === 0);
+        document.getElementById('tab-frame-1').classList.toggle('active', fIdx === 1);
+        document.getElementById('part-combo-select').value = '';
+        renderLayerStackUI();
+        renderEditorView();
+    }
+
+    function pushHistory(fIdx, lIdx) {
+        const l = frames[fIdx][lIdx];
+        try {
+            if (l.history.length >= 25) l.history.shift();
+            l.history.push(l.ctx.getImageData(0, 0, CANVAS_RES, CANVAS_RES));
+            l.redoStack = [];
+        } catch (_) {}
+    }
+
+    function undoActiveLayer() {
+        if (pendingStamp) {
+            cancelPendingStamp();
+            return;
+        }
+        if (isStampEditorMode) {
+            if (!stampEditorHistory.length) {
+                showToast('スタンプ編集のアンドゥ履歴はありません');
+                return;
+            }
+            try {
+                stampEditorRedoStack.push(stampEditorCtx.getImageData(0, 0, CANVAS_RES, CANVAS_RES));
+            } catch (_) {}
+            const prev = stampEditorHistory.pop();
+            stampEditorCtx.putImageData(prev, 0, 0);
+            renderEditorView();
+            showToast('スタンプ編集を1手戻しました（アンドゥ）');
+            return;
+        }
+        const l = getCurrentLayers()[activeLayerIdx];
+        if (!l.history.length) {
+            showToast('このレイヤーのアンドゥ履歴はありません');
+            return;
+        }
+        try {
+            if (!l.redoStack) l.redoStack = [];
+            l.redoStack.push(l.ctx.getImageData(0, 0, CANVAS_RES, CANVAS_RES));
+        } catch (_) {}
+        const prev = l.history.pop();
+        l.ctx.putImageData(prev, 0, 0);
+        syncAllViews();
+        showToast(`${l.name} を1手戻しました（アンドゥ）`);
+    }
+
+    function redoActiveLayer() {
+        if (isStampEditorMode) {
+            if (!stampEditorRedoStack.length) {
+                showToast('スタンプ編集のリドゥ履歴はありません');
+                return;
+            }
+            try {
+                stampEditorHistory.push(stampEditorCtx.getImageData(0, 0, CANVAS_RES, CANVAS_RES));
+            } catch (_) {}
+            const next = stampEditorRedoStack.pop();
+            stampEditorCtx.putImageData(next, 0, 0);
+            renderEditorView();
+            showToast('スタンプ編集を1手やり直しました（リドゥ）');
+            return;
+        }
+        const l = getCurrentLayers()[activeLayerIdx];
+        if (!l.redoStack || !l.redoStack.length) {
+            showToast('このレイヤーのリドゥ履歴はありません');
+            return;
+        }
+        try {
+            l.history.push(l.ctx.getImageData(0, 0, CANVAS_RES, CANVAS_RES));
+        } catch (_) {}
+        const next = l.redoStack.pop();
+        l.ctx.putImageData(next, 0, 0);
+        syncAllViews();
+        showToast(`${l.name} を1手やり直しました（リドゥ）`);
+    }
+
+    function mirrorCopySingleLayerToOtherFrame(lIdx) {
+        const otherIdx = activeFrameIdx === 0 ? 1 : 0;
+        const srcLayer = frames[activeFrameIdx][lIdx];
+        const dstLayer = frames[otherIdx][lIdx];
+
+        pushHistory(otherIdx, lIdx);
+        dstLayer.ctx.save();
+        dstLayer.ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+        dstLayer.ctx.translate(CANVAS_RES, 0);
+        dstLayer.ctx.scale(-1, 1);
+        dstLayer.ctx.drawImage(srcLayer.canvas, 0, 0);
+        dstLayer.ctx.restore();
+
+        syncAllViews();
+        const otherName = otherIdx === 0 ? 'コマ1(左目)' : 'コマ2(右目)';
+        showToast(`「${srcLayer.name}」を左右反転して ${otherName} にコピーしました！`);
+    }
+
+    function copyWholeFrameMirrored() {
+        if (isStampEditorMode) {
+            pushStampEditorHistory();
+            const tmp = document.createElement('canvas');
+            tmp.width = CANVAS_RES;
+            tmp.height = CANVAS_RES;
+            tmp.getContext('2d').drawImage(stampEditorCanvas, 0, 0);
+            stampEditorCtx.save();
+            stampEditorCtx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            stampEditorCtx.translate(CANVAS_RES, 0);
+            stampEditorCtx.scale(-1, 1);
+            stampEditorCtx.drawImage(tmp, 0, 0);
+            stampEditorCtx.restore();
+            renderEditorView();
+            showToast('スタンプを左右反転しました！');
+            return;
+        }
+        const otherIdx = activeFrameIdx === 0 ? 1 : 0;
+        for (let i = 0; i < LAYER_DEFS.length; i++) {
+            const srcLayer = frames[activeFrameIdx][i];
+            const dstLayer = frames[otherIdx][i];
+            pushHistory(otherIdx, i);
+            dstLayer.ctx.save();
+            dstLayer.ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            dstLayer.ctx.translate(CANVAS_RES, 0);
+            dstLayer.ctx.scale(-1, 1);
+            dstLayer.ctx.drawImage(srcLayer.canvas, 0, 0);
+            dstLayer.ctx.restore();
+        }
+        syncAllViews();
+        const otherName = otherIdx === 0 ? 'コマ1(左目)' : 'コマ2(右目)';
+        showToast(`全レイヤーを左右反転して ${otherName} にコピーしました！`);
+    }
+
+    function exportSpecificLayerPng(lIdx) {
+        const layer = frames[activeFrameIdx][lIdx];
+        const fTag = activeFrameIdx === 0 ? 'L' : 'R';
+        downloadCanvas(layer.canvas, `${fTag}_${layer.key}`);
+        const hiddenNote = layer.visible ? '' : '（非表示状態のままデータ保存）';
+        showToast(`「${layer.name}」を透過PNG保存しました${hiddenNote}！`);
+    }
+
+    function clearSpecificLayer(lIdx) {
+        const layer = frames[activeFrameIdx][lIdx];
+        pushHistory(activeFrameIdx, lIdx);
+        layer.ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+        syncAllViews();
+        showToast(`「${layer.name}」を消去しました`);
+    }
+
+    function renderLayerStackUI() {
+        const box = document.getElementById('layer-stack');
+        box.innerHTML = '';
+        const currentLayers = getCurrentLayers();
+        const otherLabel = activeFrameIdx === 0 ? '→右反転' : '→左反転';
+
+        for (let i = currentLayers.length - 1; i >= 0; i--) {
+            const l = currentLayers[i];
+            const row = document.createElement('div');
+            row.className = 'layer-item' + (i === activeLayerIdx ? ' active' : '');
+            row.onclick = () => {
+                activeLayerIdx = i;
+                renderLayerStackUI();
+            };
+
+            const left = document.createElement('div');
+            left.className = 'layer-left';
+            left.innerHTML = `<span style="color:${i === activeLayerIdx ? '#00f0ff' : '#64748b'};">●</span><span class="layer-name">${l.name}</span>`;
+
+            const actions = document.createElement('div');
+            actions.className = 'layer-actions';
+
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'mini-chip';
+            copyBtn.textContent = `⇄ ${otherLabel}`;
+            copyBtn.title = '反対コマへ左右反転コピー';
+            copyBtn.onclick = e => {
+                e.stopPropagation();
+                mirrorCopySingleLayerToOtherFrame(i);
+            };
+
+            const visBtn = document.createElement('button');
+            visBtn.type = 'button';
+            visBtn.className = 'mini-chip' + (l.visible ? ' on' : '');
+            visBtn.textContent = l.visible ? '👁' : '🙈';
+            visBtn.title = l.visible ? '表示中（押すと非表示マスク）' : '非表示中（押すと表示）';
+            visBtn.onclick = e => {
+                e.stopPropagation();
+                l.visible = !l.visible;
+                renderLayerStackUI();
+                syncAllViews();
+            };
+
+            const pngBtn = document.createElement('button');
+            pngBtn.type = 'button';
+            pngBtn.className = 'mini-chip png-chip';
+            pngBtn.textContent = '💾 PNG';
+            pngBtn.title = 'このレイヤーの透過PNGを保存';
+            pngBtn.onclick = e => {
+                e.stopPropagation();
+                exportSpecificLayerPng(i);
+            };
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'mini-chip del-chip';
+            delBtn.textContent = '✕';
+            delBtn.title = 'このレイヤーを消去';
+            delBtn.onclick = e => {
+                e.stopPropagation();
+                clearSpecificLayer(i);
+            };
+
+            actions.appendChild(copyBtn);
+            actions.appendChild(visBtn);
+            actions.appendChild(pngBtn);
+            actions.appendChild(delBtn);
+            row.appendChild(left);
+            row.appendChild(actions);
+            box.appendChild(row);
+        }
+    }
+
+    // ==================== PALETTE & #HEX & CUSTOM PALETTE ====================
+    function loadCustomPalette() {
+        try {
+            const raw = localStorage.getItem(STORAGE_PALETTE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            customPalette = Array.isArray(parsed) ? parsed.filter(c => /^#[0-9a-fA-F]{6}$/.test(c)) : [];
+        } catch (_) {
+            customPalette = [];
+        }
+    }
+
+    function saveCustomPaletteList() {
+        try {
+            localStorage.setItem(STORAGE_PALETTE_KEY, JSON.stringify(customPalette));
+        } catch (_) {}
+    }
+
+    function normalizeHex(val) {
+        if (!val) return null;
+        let s = val.trim();
+        if (!s.startsWith('#')) s = '#' + s;
+        if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+            s = '#' + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+        }
+        if (/^#[0-9a-fA-F]{6}$/.test(s)) {
+            return s.toLowerCase();
+        }
+        return null;
+    }
+
+    function syncHexInputDisplay() {
+        const hexEl = document.getElementById('hex-code-input');
+        if (hexEl) hexEl.value = activeColor.toLowerCase();
+    }
+
+    function applyHexInput(rawVal) {
+        const norm = normalizeHex(rawVal);
+        if (!norm) {
+            showToast('#付き6桁（例: #ff0055）のカラーコードを入力してください');
+            return;
+        }
+        activeColor = norm;
+        if (currentTool === 'eraser') setTool('pen');
+        syncHexInputDisplay();
+        renderPalette();
+        renderEditorView();
+        applyLiveGradientPreviewIfActive(false);
+        showToast(`カラー ${norm.toUpperCase()} を適用しました`);
+    }
+
+    function saveCurrentColorToPalette() {
+        const norm = normalizeHex(document.getElementById('hex-code-input').value) || normalizeHex(activeColor);
+        if (!norm) return;
+        activeColor = norm;
+        if (!customPalette.includes(norm) && !DEFAULT_PALETTE.map(c => c.toLowerCase()).includes(norm)) {
+            customPalette.push(norm);
+            if (customPalette.length > 16) customPalette.shift();
+            saveCustomPaletteList();
+        }
+        renderPalette();
+        renderEditorView();
+        showToast(`マイパレットに ${norm.toUpperCase()} を保存しました！`);
+    }
+
+    function renderPalette() {
+        const wrap = document.getElementById('palette-row');
+        wrap.innerHTML = '';
+        const allColors = [...DEFAULT_PALETTE, ...customPalette];
+
+        allColors.forEach(col => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'swatch' + (col.toLowerCase() === activeColor.toLowerCase() && currentTool !== 'eraser' ? ' active' : '');
+            b.style.backgroundColor = col;
+            b.title = col.toUpperCase();
+            b.onclick = () => {
+                activeColor = col.toLowerCase();
+                if (currentTool === 'eraser') setTool('pen');
+                syncHexInputDisplay();
+                renderPalette();
+                renderEditorView();
+            };
+            wrap.appendChild(b);
+        });
+
+        const picker = document.createElement('input');
+        picker.type = 'color';
+        picker.value = activeColor;
+        picker.title = 'カラーピッカーで選択';
+        picker.oninput = e => {
+            activeColor = e.target.value.toLowerCase();
+            if (currentTool === 'eraser') setTool('pen');
+            syncHexInputDisplay();
+            renderPalette();
+            renderEditorView();
+            applyLiveGradientPreviewIfActive(false);
+        };
+        wrap.appendChild(picker);
+    }
+
+    // ==================== LOCALSTORAGE DECAL VAULT ====================
+    function loadSavedDecalList() {
+        try {
+            const raw = localStorage.getItem(STORAGE_DECALS_KEY);
+            const obj = raw ? JSON.parse(raw) : {};
+            return obj && typeof obj === 'object' ? obj : {};
+        } catch (_) {
+            return {};
+        }
+    }
+
+    function refreshLocalDecalDropdown() {
+        const sel = document.getElementById('local-decal-select');
+        const vault = loadSavedDecalList();
+        const names = Object.keys(vault);
+        sel.innerHTML = '<option value="" selected>-- 保存済みデカルを選択 --</option>';
+        names.forEach(name => {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            sel.appendChild(opt);
+        });
+        sel.value = '';
+    }
+
+    function saveDecalToLocalStorage() {
+        const rawName = (document.getElementById('local-save-name').value || '').trim();
+        const name = rawName || `decal_${getStamp()}`;
+        const vault = loadSavedDecalList();
+
+        const serializedFrames = [0, 1].map(fIdx => {
+            return frames[fIdx].map(l => ({
+                key: l.key,
+                visible: l.visible,
+                dataUrl: l.canvas.toDataURL('image/png')
+            }));
+        });
+
+        vault[name] = {
+            savedAt: Date.now(),
+            frames: serializedFrames
+        };
+
+        try {
+            localStorage.setItem(STORAGE_DECALS_KEY, JSON.stringify(vault));
+            refreshLocalDecalDropdown();
+            showToast(`「${name}」をブラウザに保存しました！プルダウンからいつでも呼び出せます`);
+        } catch (_) {
+            showToast('保存容量の上限に達しました。不要なデータを削除してください');
+        }
+    }
+
+    function loadSavedDecalFromStorage() {
+        const sel = document.getElementById('local-decal-select');
+        const name = sel.value;
+        if (!name) return;
+        const vault = loadSavedDecalList();
+        const entry = vault[name];
+        if (!entry || !Array.isArray(entry.frames)) return;
+
+        document.getElementById('local-save-name').value = name;
+        // 同じデカルを再読込・別データへ即切替できるよう、選択後すぐデフォルト表示へ戻す
+        sel.value = '';
+
+        let pendingLoads = 0;
+        for (let fIdx = 0; fIdx < 2; fIdx++) {
+            const fData = entry.frames[fIdx] || [];
+            for (let lIdx = 0; lIdx < LAYER_DEFS.length; lIdx++) {
+                const lData = fData[lIdx];
+                const layer = frames[fIdx][lIdx];
+                pushHistory(fIdx, lIdx);
+                layer.ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+                layer.visible = lData ? lData.visible !== false : true;
+                if (lData && lData.dataUrl) {
+                    pendingLoads++;
+                    const img = new Image();
+                    img.onload = () => {
+                        layer.ctx.drawImage(img, 0, 0, CANVAS_RES, CANVAS_RES);
+                        pendingLoads--;
+                        if (pendingLoads === 0) {
+                            renderLayerStackUI();
+                            syncAllViews();
+                            showToast(`保存済みデカル「${name}」を読み込みました！`);
+                        }
+                    };
+                    img.src = lData.dataUrl;
+                }
+            }
+        }
+        if (pendingLoads === 0) {
+            renderLayerStackUI();
+            syncAllViews();
+        }
+    }
+
+    function deleteSelectedLocalDecal() {
+        const sel = document.getElementById('local-decal-select');
+        const name = sel.value || (document.getElementById('local-save-name').value || '').trim();
+        if (!name) {
+            showToast('削除する保存済みデカルを選択してください');
+            return;
+        }
+        const vault = loadSavedDecalList();
+        if (!vault[name]) {
+            showToast('該当する保存データが見つかりません');
+            return;
+        }
+        delete vault[name];
+        localStorage.setItem(STORAGE_DECALS_KEY, JSON.stringify(vault));
+        refreshLocalDecalDropdown('');
+        showToast(`「${name}」を削除しました`);
+    }
+
+    // ==================== TOOLS, STAMPS (SQUARE & TRIANGLE INCLUDED), & CANVAS ====================
+    let circlePullRulerEnabled = false;
+    let rulerPullShapeMode = 'line'; // 'line' | 'arc'
+    let activeRulerPull = null; // { startPt, currentPt, active }
+
+    function toggleHelpBox(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.toggle('open');
+    }
+
+    function syncRulerUi() {
+        const pill = document.getElementById('btn-ruler-circle-pull');
+        const lbl = document.getElementById('ruler-state-label');
+        const modeBtn = document.getElementById('btn-ruler-shape-mode');
+        const isOn = circlePullRulerEnabled || currentTool === 'ruler';
+        if (pill) pill.classList.toggle('active', isOn);
+        if (lbl) lbl.textContent = isOn ? 'ON' : 'OFF';
+        if (modeBtn) {
+            modeBtn.textContent = rulerPullShapeMode === 'arc' ? '定規: 円弧カーブ' : '定規: 直線定規';
+        }
+    }
+
+    function toggleCirclePullRuler() {
+        circlePullRulerEnabled = !circlePullRulerEnabled;
+        if (circlePullRulerEnabled) {
+            setTool('ruler');
+        } else if (currentTool === 'ruler') {
+            setTool('pen');
+        }
+        syncRulerUi();
+        renderEditorView();
+    }
+
+    function cycleRulerPullMode() {
+        rulerPullShapeMode = rulerPullShapeMode === 'line' ? 'arc' : 'line';
+        circlePullRulerEnabled = true;
+        setTool('ruler');
+        syncRulerUi();
+        renderEditorView();
+        showToast(rulerPullShapeMode === 'arc' ? '丸を引っ張る定規：円弧カーブモード' : '丸を引っ張る定規：直線定規モード');
+    }
+
+    function setTool(tool) {
+        currentTool = tool;
+        circlePullRulerEnabled = (tool === 'ruler');
+        activeRulerPull = null;
+        ['pen', 'freehand', 'soft', 'fill', 'eraser', 'ruler'].forEach(t => {
+            const btn = document.getElementById(`tool-${t}`);
+            if (btn) btn.classList.toggle('selected-tool', t === tool);
+        });
+        ['pen', 'soft', 'freehand', 'ruler', 'fill', 'eraser'].forEach(t => {
+            const key = t === 'freehand' ? 'free' : t;
+            const b = document.getElementById(`st-ed-${key}`);
+            if (b) b.classList.toggle('on', t === tool);
+            const db = document.getElementById(`dock-st-${key}`);
+            if (db) db.classList.toggle('on', t === tool);
+        });
+        syncRulerUi();
+        renderPalette();
+        renderEditorView();
+    }
+
+    function hexToRgbaTuple(hex) {
+        const clean = (normalizeHex(hex) || '#111827').slice(1);
+        return [
+            parseInt(clean.slice(0, 2), 16),
+            parseInt(clean.slice(2, 4), 16),
+            parseInt(clean.slice(4, 6), 16),
+            255
+        ];
+    }
+
+    function floodFillOnContext(ctx, startX, startY, fillHex, tolerance = 36) {
+        const x0 = Math.floor(startX);
+        const y0 = Math.floor(startY);
+        if (x0 < 0 || x0 >= CANVAS_RES || y0 < 0 || y0 >= CANVAS_RES) return false;
+
+        const imgData = ctx.getImageData(0, 0, CANVAS_RES, CANVAS_RES);
+        const data = imgData.data;
+        const startIdx = (y0 * CANVAS_RES + x0) * 4;
+        const sr = data[startIdx];
+        const sg = data[startIdx + 1];
+        const sb = data[startIdx + 2];
+        const sa = data[startIdx + 3];
+
+        const [fr, fg, fb, fa] = hexToRgbaTuple(fillHex);
+
+        // すでに同じ色で塗られている場合はスキップ
+        if (Math.abs(sr - fr) <= 2 && Math.abs(sg - fg) <= 2 && Math.abs(sb - fb) <= 2 && Math.abs(sa - fa) <= 2) {
+            return false;
+        }
+
+        const visited = new Uint8Array(CANVAS_RES * CANVAS_RES);
+        const stack = new Int32Array(CANVAS_RES * CANVAS_RES);
+        let sp = 0;
+        const startPos = y0 * CANVAS_RES + x0;
+        stack[sp++] = startPos;
+        visited[startPos] = 1;
+
+        const isTransparentStart = sa < 20;
+
+        function matchesTarget(idx) {
+            const a = data[idx + 3];
+            if (isTransparentStart) {
+                return a < 180;
+            }
+            // 色がついている中身スタートなら、透明な外側背景へは絶対に漏れ出さない
+            if (a < 25) return false;
+            if (Math.abs(a - sa) > tolerance * 2.2) return false;
+            return (
+                Math.abs(data[idx] - sr) <= tolerance &&
+                Math.abs(data[idx + 1] - sg) <= tolerance &&
+                Math.abs(data[idx + 2] - sb) <= tolerance
+            );
+        }
+
+        let filledCount = 0;
+        let touchedOuterEdge = false;
+        while (sp > 0) {
+            const pos = stack[--sp];
+            const px = pos % CANVAS_RES;
+            const py = (pos - px) / CANVAS_RES;
+
+            if (isTransparentStart && (px === 0 || px === CANVAS_RES - 1 || py === 0 || py === CANVAS_RES - 1)) {
+                touchedOuterEdge = true;
+                break;
+            }
+
+            const idx = pos * 4;
+            data[idx] = fr;
+            data[idx + 1] = fg;
+            data[idx + 2] = fb;
+            data[idx + 3] = fa;
+            filledCount++;
+
+            if (px > 0) {
+                const nPos = pos - 1;
+                if (!visited[nPos] && matchesTarget(nPos * 4)) {
+                    visited[nPos] = 1;
+                    stack[sp++] = nPos;
+                }
+            }
+            if (px < CANVAS_RES - 1) {
+                const nPos = pos + 1;
+                if (!visited[nPos] && matchesTarget(nPos * 4)) {
+                    visited[nPos] = 1;
+                    stack[sp++] = nPos;
+                }
+            }
+            if (py > 0) {
+                const nPos = pos - CANVAS_RES;
+                if (!visited[nPos] && matchesTarget(nPos * 4)) {
+                    visited[nPos] = 1;
+                    stack[sp++] = nPos;
+                }
+            }
+            if (py < CANVAS_RES - 1) {
+                const nPos = pos + CANVAS_RES;
+                if (!visited[nPos] && matchesTarget(nPos * 4)) {
+                    visited[nPos] = 1;
+                    stack[sp++] = nPos;
+                }
+            }
+        }
+
+        if (touchedOuterEdge) {
+            showToast('⚠️ 輪郭にスキマがあるため外側背景への漏れ出しを防止しました（線を閉じてから再度タップしてください）');
+            return false;
+        }
+
+        if (filledCount > 0) {
+            ctx.putImageData(imgData, 0, 0);
+            return imgData;
+        }
+        return false;
+    }
+
+    function updateBrushLabel() {
+        const val = parseFloat(document.getElementById('brush-size').value) || 8.0;
+        document.getElementById('brush-val').textContent = `${val.toFixed(1)}px`;
+        renderEditorView();
+    }
+
+    function updateStampRotLabel() {
+        const deg = parseInt(document.getElementById('stamp-rot').value, 10) || 0;
+        document.getElementById('stamp-rot-val').textContent = `${deg}°`;
+        renderEditorView();
+    }
+
+    function updateShapeStretchLabels() {
+        const sx = parseFloat(document.getElementById('shape-stretch-x').value) || 1.0;
+        const sy = parseFloat(document.getElementById('shape-stretch-y').value) || 1.0;
+        document.getElementById('stretch-x-val').textContent = `${sx.toFixed(2)}x`;
+        document.getElementById('stretch-y-val').textContent = `${sy.toFixed(2)}x`;
+        renderEditorView();
+    }
+
+    function applyShapeStretchPreset() {
+        const preset = document.getElementById('shape-preset').value;
+        const xEl = document.getElementById('shape-stretch-x');
+        const yEl = document.getElementById('shape-stretch-y');
+        if (preset === 'tall_eye') {
+            xEl.value = '0.78';
+            yEl.value = '1.35';
+        } else if (preset === 'wide_oval') {
+            xEl.value = '1.45';
+            yEl.value = '0.72';
+        } else if (preset === 'flat_line') {
+            xEl.value = '1.75';
+            yEl.value = '0.45';
+        } else {
+            xEl.value = '1.0';
+            yEl.value = '1.0';
+        }
+        updateShapeStretchLabels();
+        onEyeGradientSettingsChange();
+    }
+
+    function toggleStampPlacementMode() {
+        manualConfirmStampMode = !manualConfirmStampMode;
+        const btn = document.getElementById('stamp-mode-toggle');
+        if (manualConfirmStampMode) {
+            btn.classList.add('on');
+            btn.textContent = '📍 移動＆確定: ON';
+            showToast('スタンプを自由に移動・傾き調整し、「✓ スタンプ確定」ボタンで配置します');
+        } else {
+            btn.classList.remove('on');
+            btn.textContent = '📍 ワンタップ即配置';
+            pendingStamp = null;
+            updateStampFloatBar();
+            updateStampButtonHighlight();
+            renderEditorView();
+            showToast('スタンプボタンを押すと中心に即打刻するモードに切り替えました');
+        }
+    }
+
+    function toggleStampOutlineMode() {
+        stampOutlineOnly = !stampOutlineOnly;
+        const btn = document.getElementById('stamp-outline-toggle');
+        if (btn) {
+            btn.textContent = stampOutlineOnly ? '🔲 枠線だけ(中透過): ON' : '🔲 枠線だけ(中透過): OFF';
+            btn.classList.toggle('on', stampOutlineOnly);
+            btn.classList.toggle('yellow-on', !stampOutlineOnly);
+        }
+        renderEditorView();
+        showToast(stampOutlineOnly ? 'スタンプを「枠線だけ（中透過）」モードに切り替えました' : 'スタンプを「色塗りつぶし」モードに戻しました');
+    }
+
+    function updateStampBorderLabel() {
+        const w = parseFloat(document.getElementById('stamp-border-width').value) || 4.0;
+        document.getElementById('stamp-border-val').textContent = `${w.toFixed(1)}px`;
+        renderEditorView();
+    }
+
+    let stampBarPinnedTop = false;
+
+    function togglePinStampBarTop() {
+        stampBarPinnedTop = !stampBarPinnedTop;
+        const bar = document.getElementById('stamp-float-bar');
+        const btn = document.getElementById('stamp-pin-top-btn');
+        if (stampBarPinnedTop) {
+            bar.style.position = 'fixed';
+            bar.style.top = '8px';
+            bar.style.left = '10px';
+            bar.style.right = '10px';
+            bar.style.zIndex = '950';
+            bar.style.maxWidth = '560px';
+            bar.style.margin = '0 auto';
+            bar.style.boxShadow = '0 8px 24px rgba(0, 0, 0, 0.75)';
+            if (btn) {
+                btn.textContent = '📌 固定解除';
+                btn.classList.add('on');
+            }
+            showToast('スタンプ操作バーを画面上部に固定しました（スクロールせずに確定・変形できます）');
+        } else {
+            bar.style.position = '';
+            bar.style.top = '';
+            bar.style.left = '';
+            bar.style.right = '';
+            bar.style.zIndex = '';
+            bar.style.maxWidth = '';
+            bar.style.margin = '';
+            bar.style.boxShadow = '';
+            if (btn) {
+                btn.textContent = '📌 画面上部固定';
+                btn.classList.remove('on');
+            }
+        }
+    }
+
+    function syncStampBarFromPending() {
+        if (!pendingStamp) return;
+        const sx = pendingStamp.stretchX || 1.0;
+        const sy = pendingStamp.stretchY || 1.0;
+        const rot = pendingStamp.rotDeg || 0;
+        document.getElementById('st-bar-sx').value = String(sx);
+        document.getElementById('st-bar-sy').value = String(sy);
+        document.getElementById('st-bar-rot').value = String(rot);
+        document.getElementById('st-bar-sx-val').textContent = `${sx.toFixed(2)}x`;
+        document.getElementById('st-bar-sy-val').textContent = `${sy.toFixed(2)}x`;
+        document.getElementById('st-bar-rot-val').textContent = `${rot}°`;
+
+        const gBtn = document.getElementById('st-grad-enable-btn');
+        if (gBtn) {
+            gBtn.textContent = pendingStamp.gradEnabled ? 'スタンプグラデ: ON' : 'スタンプグラデ: OFF';
+            gBtn.classList.toggle('on', Boolean(pendingStamp.gradEnabled));
+        }
+        document.getElementById('st-grad-mode').value = pendingStamp.gradMode || 'from_palette';
+        document.getElementById('st-grad-ang').value = String(pendingStamp.gradAngle || 0);
+        document.getElementById('st-grad-mid').value = String(pendingStamp.gradMid || 0.55);
+        document.getElementById('st-grad-ang-val').textContent = `${pendingStamp.gradAngle || 0}°`;
+        document.getElementById('st-grad-mid-val').textContent = `${(pendingStamp.gradMid || 0.55).toFixed(2)}`;
+    }
+
+    function onStampLocalTransformChange() {
+        if (!pendingStamp) return;
+        const sx = parseFloat(document.getElementById('st-bar-sx').value) || 1.0;
+        const sy = parseFloat(document.getElementById('st-bar-sy').value) || 1.0;
+        const rot = parseInt(document.getElementById('st-bar-rot').value, 10) || 0;
+        pendingStamp.stretchX = sx;
+        pendingStamp.stretchY = sy;
+        pendingStamp.rotDeg = rot;
+        document.getElementById('st-bar-sx-val').textContent = `${sx.toFixed(2)}x`;
+        document.getElementById('st-bar-sy-val').textContent = `${sy.toFixed(2)}x`;
+        document.getElementById('st-bar-rot-val').textContent = `${rot}°`;
+        renderEditorView();
+    }
+
+    function toggleStampLocalGradient() {
+        if (!pendingStamp) return;
+        pendingStamp.gradEnabled = !pendingStamp.gradEnabled;
+        const gBtn = document.getElementById('st-grad-enable-btn');
+        if (gBtn) {
+            gBtn.textContent = pendingStamp.gradEnabled ? 'スタンプグラデ: ON' : 'スタンプグラデ: OFF';
+            gBtn.classList.toggle('on', pendingStamp.gradEnabled);
+        }
+        renderEditorView();
+    }
+
+    function onStampLocalGradientChange() {
+        if (!pendingStamp) return;
+        pendingStamp.gradEnabled = true;
+        pendingStamp.gradMode = document.getElementById('st-grad-mode').value;
+        pendingStamp.gradAngle = parseInt(document.getElementById('st-grad-ang').value, 10) || 0;
+        pendingStamp.gradMid = parseFloat(document.getElementById('st-grad-mid').value) || 0.55;
+        const gBtn = document.getElementById('st-grad-enable-btn');
+        if (gBtn) {
+            gBtn.textContent = 'スタンプグラデ: ON';
+            gBtn.classList.add('on');
+        }
+        document.getElementById('st-grad-ang-val').textContent = `${pendingStamp.gradAngle}°`;
+        document.getElementById('st-grad-mid-val').textContent = `${pendingStamp.gradMid.toFixed(2)}`;
+        renderEditorView();
+    }
+
+    function updateStampFloatBar() {
+        const bar = document.getElementById('stamp-float-bar');
+        bar.style.display = pendingStamp ? 'flex' : 'none';
+        if (pendingStamp) {
+            syncStampBarFromPending();
+        } else if (stampBarPinnedTop) {
+            togglePinStampBarTop();
+        }
+    }
+
+    function updateStampButtonHighlight() {
+        const shapes = ['circle', 'square', 'triangle', 'star', 'heart', 'bunny', 'diamond', 'cross'];
+        shapes.forEach(s => {
+            const el = document.getElementById(`stbtn-${s}`);
+            if (el) el.classList.toggle('active-stamp', Boolean(pendingStamp && pendingStamp.shape === s));
+        });
+    }
+
+    function getStampRadius() {
+        const size = Math.max(2, parseFloat(document.getElementById('brush-size').value) || 8.0);
+        const stScale = (pendingStamp && pendingStamp.scale) ? pendingStamp.scale : 1.0;
+        return size * 1.15 * stScale;
+    }
+
+    function paintShapeFillOrStroke(ctx, borderPx) {
+        if (stampOutlineOnly) {
+            ctx.lineWidth = borderPx;
+            ctx.stroke();
+        } else {
+            ctx.fill();
+        }
+    }
+
+    function drawShapePathOnContext(ctx, shapeType, cx, cy, baseRadius, rotDeg, sx, sy) {
+        const rad = (rotDeg * Math.PI) / 180;
+        const borderSlider = document.getElementById('stamp-border-width');
+        const borderPx = borderSlider ? (parseFloat(borderSlider.value) || 4.0) : 4.0;
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rad);
+        ctx.scale(sx, sy);
+
+        ctx.fillStyle = activeColor;
+        ctx.strokeStyle = activeColor;
+        ctx.lineWidth = stampOutlineOnly ? borderPx : Math.max(0.8, baseRadius * 0.18);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        const r = baseRadius;
+        if (shapeType === 'custom_saved' && activeCustomStampImg) {
+            const side = r * 2.2;
+            ctx.drawImage(activeCustomStampImg, -side / 2, -side / 2, side, side);
+        } else if (shapeType === 'square') {
+            const half = r * 0.85;
+            ctx.beginPath();
+            ctx.rect(-half, -half, half * 2, half * 2);
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'triangle') {
+            ctx.beginPath();
+            ctx.moveTo(0, -r * 0.98);
+            ctx.lineTo(r * 0.92, r * 0.78);
+            ctx.lineTo(-r * 0.92, r * 0.78);
+            ctx.closePath();
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'star') {
+            ctx.beginPath();
+            for (let i = 0; i < 10; i++) {
+                const radPt = i % 2 === 0 ? r : r * 0.44;
+                const a = (i * Math.PI) / 5 - Math.PI / 2;
+                const px = Math.cos(a) * radPt;
+                const py = Math.sin(a) * radPt;
+                if (i === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.closePath();
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'heart') {
+            const s = r * 0.85;
+            ctx.beginPath();
+            ctx.moveTo(0, s * 0.85);
+            ctx.bezierCurveTo(-s * 1.3, s * 0.1, -s * 1.1, -s * 0.85, 0, -s * 0.25);
+            ctx.bezierCurveTo(s * 1.1, -s * 0.85, s * 1.3, s * 0.1, 0, s * 0.85);
+            ctx.closePath();
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'bunny') {
+            const s = r * 0.78;
+            ctx.beginPath();
+            ctx.ellipse(-s * 0.36, -s * 0.65, s * 0.22, s * 0.58, -0.15, 0, Math.PI * 2);
+            paintShapeFillOrStroke(ctx, borderPx);
+            ctx.beginPath();
+            ctx.ellipse(s * 0.36, -s * 0.65, s * 0.22, s * 0.58, 0.15, 0, Math.PI * 2);
+            paintShapeFillOrStroke(ctx, borderPx);
+            ctx.beginPath();
+            ctx.ellipse(0, s * 0.25, s * 0.62, s * 0.52, 0, 0, Math.PI * 2);
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, r * 0.88, 0, Math.PI * 2);
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'diamond') {
+            ctx.beginPath();
+            ctx.moveTo(0, -r);
+            ctx.lineTo(r * 0.85, 0);
+            ctx.lineTo(0, r);
+            ctx.lineTo(-r * 0.85, 0);
+            ctx.closePath();
+            paintShapeFillOrStroke(ctx, borderPx);
+        } else if (shapeType === 'cross') {
+            ctx.beginPath();
+            ctx.moveTo(0, -r * 0.92);
+            ctx.lineTo(0, r * 0.92);
+            ctx.moveTo(-r * 0.92, 0);
+            ctx.lineTo(r * 0.92, 0);
+            ctx.stroke();
+        }
+
+        ctx.restore();
+    }
+
+    function buildStampOnlyCanvas(shapeType, radius, rotDeg, sx, sy, gradCfg = null) {
+        const sc = document.createElement('canvas');
+        sc.width = CANVAS_RES;
+        sc.height = CANVAS_RES;
+        const sctx = sc.getContext('2d');
+        const cx = CANVAS_RES / 2;
+        const cy = CANVAS_RES / 2;
+        drawShapePathOnContext(sctx, shapeType, cx, cy, radius, rotDeg, sx, sy);
+
+        if (gradCfg && gradCfg.enabled) {
+            const gCanvas = document.createElement('canvas');
+            gCanvas.width = CANVAS_RES;
+            gCanvas.height = CANVAS_RES;
+            const gctx = gCanvas.getContext('2d');
+            const span = Math.max(24, radius * Math.max(sx, sy));
+            const rad = (((gradCfg.angle || 0) + 90) * Math.PI) / 180;
+            const dx = Math.cos(rad) * span;
+            const dy = Math.sin(rad) * span;
+            const stops = getEyeGradientStops(gradCfg.mode || 'from_palette');
+            const grad = gctx.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+            grad.addColorStop(0, stops.c0);
+            grad.addColorStop(Math.max(0.15, Math.min(0.85, gradCfg.mid || 0.55)), stops.c1);
+            grad.addColorStop(1, stops.c2);
+            gctx.fillStyle = grad;
+            gctx.fillRect(0, 0, CANVAS_RES, CANVAS_RES);
+            gctx.globalCompositeOperation = 'destination-in';
+            gctx.drawImage(sc, 0, 0);
+
+            sctx.save();
+            sctx.globalCompositeOperation = 'source-over';
+            sctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            sctx.drawImage(gCanvas, 0, 0);
+            sctx.restore();
+        }
+        return sc;
+    }
+
+    function commitStampToActiveLayer(stampObj) {
+        const shapeType = stampObj.shape;
+        const x = stampObj.x;
+        const y = stampObj.y;
+        const size = Math.max(2, parseFloat(document.getElementById('brush-size').value) || 8.0);
+        const radius = size * 1.15 * (stampObj.scale || 1.0);
+        const rotDeg = (typeof stampObj.rotDeg === 'number') ? stampObj.rotDeg : (parseInt(document.getElementById('stamp-rot').value, 10) || 0);
+        const sx = (typeof stampObj.stretchX === 'number') ? stampObj.stretchX : (parseFloat(document.getElementById('shape-stretch-x').value) || 1.0);
+        const sy = (typeof stampObj.stretchY === 'number') ? stampObj.stretchY : (parseFloat(document.getElementById('shape-stretch-y').value) || 1.0);
+
+        const gradCfg = stampObj.gradEnabled ? {
+            enabled: true,
+            mode: stampObj.gradMode,
+            angle: stampObj.gradAngle,
+            mid: stampObj.gradMid
+        } : null;
+
+        const stampCanvas = buildStampOnlyCanvas(shapeType, radius, rotDeg, sx, sy, gradCfg);
+
+        if (isStampEditorMode) {
+            pushStampEditorHistory();
+            stampEditorCtx.drawImage(stampCanvas, x - CANVAS_RES / 2, y - CANVAS_RES / 2);
+            renderEditorView();
+            showToast('スタンプ編集キャンバスに図形を確定配置しました！');
+            return;
+        }
+
+        // 既存のレイヤーや他の描画部分には一切触れず、このスタンプ自身だけを合成する
+        const targetLayer = getCurrentLayers()[activeLayerIdx];
+        pushHistory(activeFrameIdx, activeLayerIdx);
+        targetLayer.ctx.drawImage(stampCanvas, x - CANVAS_RES / 2, y - CANVAS_RES / 2);
+
+        syncAllViews();
+        showToast(`${targetLayer.name} にスタンプを確定配置しました！`);
+    }
+
+    function confirmPendingStamp() {
+        if (!pendingStamp) return;
+        const snapshot = { ...pendingStamp };
+        pendingStamp = null;
+        updateStampFloatBar();
+        updateStampButtonHighlight();
+        commitStampToActiveLayer(snapshot);
+    }
+
+    function cancelPendingStamp() {
+        pendingStamp = null;
+        updateStampFloatBar();
+        updateStampButtonHighlight();
+        renderEditorView();
+        showToast('スタンプ配置をキャンセルしました');
+    }
+
+    function selectOrStampShape(shapeType) {
+        const cy = isStampEditorMode ? 256 : (['star', 'heart', 'bunny', 'custom_saved'].includes(shapeType) ? 286 : 256);
+        if (!manualConfirmStampMode) {
+            commitStampToActiveLayer(shapeType, CANVAS_RES / 2, cy);
+            return;
+        }
+        pendingStamp = {
+            shape: shapeType,
+            x: CANVAS_RES / 2,
+            y: cy,
+            scale: 1.0,
+            stretchX: parseFloat(document.getElementById('shape-stretch-x').value) || 1.0,
+            stretchY: parseFloat(document.getElementById('shape-stretch-y').value) || 1.0,
+            rotDeg: parseInt(document.getElementById('stamp-rot').value, 10) || 0,
+            gradEnabled: false,
+            gradMode: 'from_palette',
+            gradAngle: 0,
+            gradMid: 0.55,
+            dragging: false,
+            resizing: false,
+            handleMode: null // 'corner' | 'left' | 'right' | 'top' | 'bottom' | 'center'
+        };
+        updateStampFloatBar();
+        updateStampButtonHighlight();
+        renderEditorView();
+        showToast('ドラッグで位置を動かし、傾き角度やサイズも変えてから「✓ スタンプ確定」を押してください');
+    }
+
+    function setPickerFileName(spanId, fileName) {
+        const el = document.getElementById(spanId);
+        if (!el) return;
+        if (fileName) {
+            el.textContent = `✓ ${fileName}`;
+            el.classList.add('loaded');
+        } else {
+            el.textContent = '未選択';
+            el.classList.remove('loaded');
+        }
+    }
+
+    function handleDecalUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setPickerFileName('decal-file-name', file.name);
+        if (isStampEditorMode) {
+            importImageToStampEditor(e);
+            return;
+        }
+        const fIdx = activeFrameIdx;
+        const lIdx = activeLayerIdx;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+                const targetLayer = frames[fIdx][lIdx];
+                pushHistory(fIdx, lIdx);
+                const ctx = targetLayer.ctx;
+                const rotDeg = parseInt(document.getElementById('stamp-rot').value, 10) || 0;
+                const sx = parseFloat(document.getElementById('shape-stretch-x').value) || 1.0;
+                const sy = parseFloat(document.getElementById('shape-stretch-y').value) || 1.0;
+                const rad = (rotDeg * Math.PI) / 180;
+                const ratio = Math.min(CANVAS_RES / img.width, CANVAS_RES / img.height) * 0.82;
+                const dw = img.width * ratio;
+                const dh = img.height * ratio;
+
+                ctx.save();
+                ctx.translate(CANVAS_RES / 2, CANVAS_RES / 2);
+                ctx.rotate(rad);
+                ctx.scale(sx, sy);
+                ctx.drawImage(img, -dw / 2, -dh / 2, dw, dh);
+                ctx.restore();
+
+                syncAllViews();
+                const fName = fIdx === 0 ? 'コマ1(左目)' : 'コマ2(右目)';
+                showToast(`${fName} の ${targetLayer.name} にそのまま読み込みました`);
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+    }
+
+    function clampPan() {
+        const maxOffset = ((zoomLevel - 1) * CANVAS_RES) / 2;
+        panX = Math.max(-maxOffset, Math.min(maxOffset, panX));
+        panY = Math.max(-maxOffset, Math.min(maxOffset, panY));
+    }
+
+    function resetCanvasPanZoom() {
+        zoomLevel = isStampEditorMode ? 2.0 : 1.0;
+        panX = 0;
+        panY = 0;
+        document.getElementById('canvas-zoom').value = String(zoomLevel);
+        document.getElementById('zoom-val').textContent = `${zoomLevel.toFixed(1)}x`;
+        document.getElementById('zoom-badge').textContent = `ZOOM: ${zoomLevel.toFixed(1)}x`;
+        renderEditorView();
+        showToast('ズーム＆表示位置をリセットしました');
+    }
+
+    function updateZoomFromSlider() {
+        zoomLevel = parseFloat(document.getElementById('canvas-zoom').value) || 1.0;
+        clampPan();
+        document.getElementById('zoom-val').textContent = `${zoomLevel.toFixed(2).replace(/\.00$/, '.0')}x`;
+        document.getElementById('zoom-badge').textContent = `ZOOM: ${zoomLevel.toFixed(1)}x`;
+        renderEditorView();
+    }
+
+    function composeFrameImage(fIdx, targetSize) {
+        const off = document.createElement('canvas');
+        off.width = targetSize;
+        off.height = targetSize;
+        const octx = off.getContext('2d');
+        octx.imageSmoothingEnabled = true;
+        octx.imageSmoothingQuality = 'high';
+
+        // 2段階ダウンスケーリング（512 -> 256 -> targetSize）で高精細縮小時のモアレ・ドット化を抑制
+        const temp = document.createElement('canvas');
+        temp.width = CANVAS_RES;
+        temp.height = CANVAS_RES;
+        const tctx = temp.getContext('2d');
+        tctx.imageSmoothingEnabled = true;
+        tctx.imageSmoothingQuality = 'high';
+        frames[fIdx].forEach(l => {
+            if (l.visible && l.canvas) {
+                tctx.drawImage(l.canvas, 0, 0, CANVAS_RES, CANVAS_RES);
+            }
+        });
+
+        let curCanvas = temp;
+        let curW = CANVAS_RES;
+        let curH = CANVAS_RES;
+        while (curW > targetSize * 2 && curH > targetSize * 2) {
+            const halfW = Math.max(targetSize, Math.floor(curW / 2));
+            const halfH = Math.max(targetSize, Math.floor(curH / 2));
+            const step = document.createElement('canvas');
+            step.width = halfW;
+            step.height = halfH;
+            const sctx = step.getContext('2d');
+            sctx.imageSmoothingEnabled = true;
+            sctx.imageSmoothingQuality = 'high';
+            sctx.drawImage(curCanvas, 0, 0, halfW, halfH);
+            curCanvas = step;
+            curW = halfW;
+            curH = halfH;
+        }
+
+        octx.drawImage(curCanvas, 0, 0, targetSize, targetSize);
+        return off;
+    }
+
+    function drawGuideOverlay(ctx, mode) {
+        if (mode === 'blank') return;
+        ctx.save();
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.34)';
+        ctx.lineWidth = 1.5 / zoomLevel;
+        ctx.setLineDash([5 / zoomLevel, 5 / zoomLevel]);
+
+        if (isStampEditorMode || mode === 'grid_only') {
+            for (let g = 64; g < CANVAS_RES; g += 64) {
+                ctx.beginPath(); ctx.moveTo(g, 0); ctx.lineTo(g, CANVAS_RES); ctx.stroke();
+                ctx.beginPath(); ctx.moveTo(0, g); ctx.lineTo(CANVAS_RES, g); ctx.stroke();
+            }
+            if (isStampEditorMode) {
+                ctx.strokeStyle = 'rgba(253, 224, 71, 0.35)';
+                ctx.beginPath();
+                ctx.moveTo(256, 0); ctx.lineTo(256, CANVAS_RES);
+                ctx.moveTo(0, 256); ctx.lineTo(CANVAS_RES, 256);
+                ctx.stroke();
+            }
+        } else if (mode === 'eye_brow') {
+            ctx.beginPath();
+            ctx.moveTo(148, 145);
+            ctx.quadraticCurveTo(256, 118, 364, 145);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.ellipse(256, 286, 72, 82, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.25)';
+            ctx.beginPath();
+            ctx.moveTo(256, 70);
+            ctx.lineTo(256, 440);
+            ctx.moveTo(90, 286);
+            ctx.lineTo(420, 286);
+            ctx.stroke();
+        }
+        ctx.restore();
+    }
+
+    function renderEditorView() {
+        const canvas = document.getElementById('draw-canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+
+        const tile = 32;
+        for (let y = 0; y < CANVAS_RES; y += tile) {
+            for (let x = 0; x < CANVAS_RES; x += tile) {
+                ctx.fillStyle = ((x / tile + y / tile) % 2 === 0) ? '#0b1120' : '#131c31';
+                ctx.fillRect(x, y, tile, tile);
+            }
+        }
+
+        ctx.save();
+        ctx.translate(CANVAS_RES / 2 + panX, CANVAS_RES / 2 + panY);
+        ctx.scale(zoomLevel, zoomLevel);
+        ctx.translate(-CANVAS_RES / 2, -CANVAS_RES / 2);
+
+        drawGuideOverlay(ctx, document.getElementById('guide-mode').value);
+
+        if (isStampEditorMode) {
+            ctx.drawImage(stampEditorCanvas, 0, 0);
+        } else {
+            getCurrentLayers().forEach(l => {
+                if (l.visible && l.canvas) {
+                    ctx.drawImage(l.canvas, 0, 0);
+                }
+            });
+        }
+
+        if (pendingStamp) {
+            const radius = getStampRadius();
+            const rotDeg = (typeof pendingStamp.rotDeg === 'number') ? pendingStamp.rotDeg : (parseInt(document.getElementById('stamp-rot').value, 10) || 0);
+            const sx = (typeof pendingStamp.stretchX === 'number') ? pendingStamp.stretchX : (parseFloat(document.getElementById('shape-stretch-x').value) || 1.0);
+            const sy = (typeof pendingStamp.stretchY === 'number') ? pendingStamp.stretchY : (parseFloat(document.getElementById('shape-stretch-y').value) || 1.0);
+
+            const gradCfg = pendingStamp.gradEnabled ? {
+                enabled: true,
+                mode: pendingStamp.gradMode,
+                angle: pendingStamp.gradAngle,
+                mid: pendingStamp.gradMid
+            } : null;
+            const previewStampCanvas = buildStampOnlyCanvas(pendingStamp.shape, radius, rotDeg, sx, sy, gradCfg);
+
+            ctx.save();
+            ctx.globalAlpha = 0.92;
+            ctx.drawImage(previewStampCanvas, pendingStamp.x - CANVAS_RES / 2, pendingStamp.y - CANVAS_RES / 2);
+
+            const boxW = Math.max(24, radius * sx * 1.85 + 14);
+            const boxH = Math.max(24, radius * sy * 1.85 + 14);
+            const handleR = Math.max(7.5, 10.5 / zoomLevel);
+
+            ctx.save();
+            ctx.translate(pendingStamp.x, pendingStamp.y);
+            ctx.rotate((rotDeg * Math.PI) / 180);
+            ctx.globalAlpha = 1.0;
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 2.0 / zoomLevel;
+            ctx.setLineDash([5 / zoomLevel, 3 / zoomLevel]);
+            ctx.strokeRect(-boxW / 2, -boxH / 2, boxW, boxH);
+            ctx.setLineDash([]);
+
+            // 4つの角 + 左右上下の中央（計8点）の変形ハンドル
+            const handles = [
+                { x: -boxW / 2, y: -boxH / 2, color: '#fde047', r: handleR * 0.85 }, // 左上角
+                { x: boxW / 2, y: -boxH / 2, color: '#fde047', r: handleR * 0.85 },  // 右上角
+                { x: -boxW / 2, y: boxH / 2, color: '#fde047', r: handleR * 0.85 },  // 左下角
+                { x: boxW / 2, y: boxH / 2, color: '#00ff88', r: handleR * 1.12 },  // 右下角（全体拡大縮小）
+                { x: -boxW / 2, y: 0, color: '#00f0ff', r: handleR * 0.88 },         // 左中央（横変形）
+                { x: boxW / 2, y: 0, color: '#00f0ff', r: handleR * 0.88 },          // 右中央（横変形）
+                { x: 0, y: -boxH / 2, color: '#c084fc', r: handleR * 0.88 },         // 上中央（縦変形）
+                { x: 0, y: boxH / 2, color: '#c084fc', r: handleR * 0.88 }           // 下中央（縦変形）
+            ];
+            handles.forEach(h => {
+                ctx.fillStyle = h.color;
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 1.6 / zoomLevel;
+                ctx.beginPath();
+                ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            });
+            ctx.restore();
+            ctx.restore();
+        }
+
+        if (activeRulerPull && activeRulerPull.startPt && activeRulerPull.currentPt) {
+            const pA = activeRulerPull.startPt;
+            const pB = activeRulerPull.currentPt;
+            const size = parseFloat(document.getElementById('brush-size').value) || 8.0;
+            const strokeWidth = Math.max(1.5, size * 0.25);
+
+            ctx.save();
+            // 定規ガイド線
+            ctx.strokeStyle = 'rgba(0, 240, 255, 0.55)';
+            ctx.lineWidth = 1.8 / zoomLevel;
+            ctx.setLineDash([5 / zoomLevel, 4 / zoomLevel]);
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            ctx.lineTo(pB.x, pB.y);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // 実際に引かれる線プレビュー（直線または円弧）
+            ctx.strokeStyle = activeColor;
+            ctx.lineWidth = strokeWidth;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(pA.x, pA.y);
+            if (rulerPullShapeMode === 'arc') {
+                const mx = (pA.x + pB.x) / 2;
+                const my = (pA.y + pB.y) / 2;
+                const dx = pB.x - pA.x;
+                const dy = pB.y - pA.y;
+                const ctrlX = mx - dy * 0.28;
+                const ctrlY = my + dx * 0.28;
+                ctx.quadraticCurveTo(ctrlX, ctrlY, pB.x, pB.y);
+            } else {
+                ctx.lineTo(pB.x, pB.y);
+            }
+            ctx.stroke();
+
+            // 始点・終点の「丸ハンドル」
+            const rHandle = Math.max(7, 9 / zoomLevel);
+            [pA, pB].forEach((pt, idx) => {
+                ctx.fillStyle = idx === 0 ? '#fde047' : '#00f0ff';
+                ctx.strokeStyle = '#090d16';
+                ctx.lineWidth = 2 / zoomLevel;
+                ctx.beginPath();
+                ctx.arc(pt.x, pt.y, rHandle, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+            });
+            ctx.restore();
+        }
+
+        ctx.restore();
+    }
+
+    function screenToLayerCoord(clientX, clientY, canvas) {
+        const rect = canvas.getBoundingClientRect();
+        const sx = ((clientX - rect.left) / rect.width) * CANVAS_RES;
+        const sy = ((clientY - rect.top) / rect.height) * CANVAS_RES;
+        const lx = (sx - (CANVAS_RES / 2 + panX)) / zoomLevel + CANVAS_RES / 2;
+        const ly = (sy - (CANVAS_RES / 2 + panY)) / zoomLevel + CANVAS_RES / 2;
+        return { x: lx, y: ly };
+    }
+
+    function drawSegmentOnLayer(ctx, p1, p2, maskCtx = null) {
+        const size = parseFloat(document.getElementById('brush-size').value) || 8.0;
+        const strokeWidth = Math.max(1.5, size * 0.25);
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        if (currentTool === 'eraser') {
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.strokeStyle = 'rgba(0,0,0,1)';
+            ctx.lineWidth = Math.max(4, size * 0.55);
+        } else if (currentTool === 'soft') {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = activeColor;
+            ctx.globalAlpha = 0.24;
+            ctx.shadowColor = activeColor;
+            ctx.shadowBlur = strokeWidth * 2.0;
+            ctx.lineWidth = strokeWidth * 2.2;
+        } else if (currentTool === 'freehand') {
+            // 万年筆ペン：細めのニブをベースに、ストローク速度に応じて線幅（入り抜き）とインク濃淡が変化
+            const dist = Math.hypot(p2.x - p1.x, p2.y - p1.y);
+            const speedFactor = Math.min(1.0, dist / 14.0);
+            const nibBase = Math.max(0.85, strokeWidth * 0.58);
+            const nibWidth = Math.max(0.65, nibBase * (1.28 - speedFactor * 0.72));
+            const inkAlpha = Math.max(0.38, 0.96 - speedFactor * 0.48);
+
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = activeColor;
+            ctx.globalAlpha = inkAlpha;
+            ctx.lineWidth = nibWidth;
+        } else {
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.strokeStyle = activeColor;
+            ctx.globalAlpha = 1.0;
+            ctx.lineWidth = strokeWidth;
+        }
+
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y);
+        ctx.lineTo(p2.x, p2.y);
+        ctx.stroke();
+        ctx.restore();
+
+        if (maskCtx && currentTool !== 'eraser') {
+            maskCtx.save();
+            maskCtx.lineCap = 'round';
+            maskCtx.lineJoin = 'round';
+            maskCtx.strokeStyle = '#ffffff';
+            maskCtx.lineWidth = currentTool === 'soft' ? strokeWidth * 2.2 : (currentTool === 'freehand' ? Math.max(0.85, strokeWidth * 0.65) : strokeWidth);
+            maskCtx.beginPath();
+            maskCtx.moveTo(p1.x, p1.y);
+            maskCtx.lineTo(p2.x, p2.y);
+            maskCtx.stroke();
+            maskCtx.restore();
+        }
+    }
+
+    function getTouchDistance(pA, pB) {
+        return Math.hypot(pB.x - pA.x, pB.y - pA.y);
+    }
+
+    function getTouchMidpoint(pA, pB) {
+        return { x: (pA.x + pB.x) / 2, y: (pA.y + pB.y) / 2 };
+    }
+
+    function setupEditorEvents() {
+        const canvas = document.getElementById('draw-canvas');
+
+        canvas.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activePointers.size >= 2) {
+                isDrawingStroke = false;
+                lastDrawPt = null;
+                if (pendingStamp) pendingStamp.dragging = false;
+                const pts = Array.from(activePointers.values());
+                pinchStartDist = Math.max(10, getTouchDistance(pts[0], pts[1]));
+                pinchStartZoom = zoomLevel;
+                pinchStartMid = getTouchMidpoint(pts[0], pts[1]);
+                pinchStartPan = { x: panX, y: panY };
+                return;
+            }
+
+            if (pendingStamp && activePointers.size === 1) {
+                const pt = screenToLayerCoord(e.clientX, e.clientY, canvas);
+                const radius = getStampRadius();
+                const rotDeg = (typeof pendingStamp.rotDeg === 'number') ? pendingStamp.rotDeg : 0;
+                const sx = (typeof pendingStamp.stretchX === 'number') ? pendingStamp.stretchX : 1.0;
+                const sy = (typeof pendingStamp.stretchY === 'number') ? pendingStamp.stretchY : 1.0;
+                const boxW = Math.max(24, radius * sx * 1.85 + 14);
+                const boxH = Math.max(24, radius * sy * 1.85 + 14);
+
+                // スタンプ回転を考慮したローカル座標へ変換してハンドル判定
+                const rad = (-rotDeg * Math.PI) / 180;
+                const rawDx = pt.x - pendingStamp.x;
+                const rawDy = pt.y - pendingStamp.y;
+                const lx = rawDx * Math.cos(rad) - rawDy * Math.sin(rad);
+                const ly = rawDx * Math.sin(rad) + rawDy * Math.cos(rad);
+
+                const hitR = Math.max(16, 22 / zoomLevel);
+                const halfW = boxW / 2;
+                const halfH = boxH / 2;
+
+                const nearLeft = Math.abs(lx - (-halfW)) <= hitR;
+                const nearRight = Math.abs(lx - halfW) <= hitR;
+                const nearTop = Math.abs(ly - (-halfH)) <= hitR;
+                const nearBottom = Math.abs(ly - halfH) <= hitR;
+                const nearMidX = Math.abs(lx) <= hitR;
+                const nearMidY = Math.abs(ly) <= hitR;
+
+                if ((nearLeft || nearRight) && (nearTop || nearBottom)) {
+                    // 4つの角：全体拡大縮小
+                    pendingStamp.handleMode = 'corner';
+                    pendingStamp.resizing = true;
+                    pendingStamp.dragging = false;
+                    pendingStamp.resizeStartDist = Math.max(10, Math.hypot(lx, ly));
+                    pendingStamp.resizeStartScale = pendingStamp.scale || 1.0;
+                } else if ((nearLeft || nearRight) && nearMidY) {
+                    // 左右中央：横幅変形
+                    pendingStamp.handleMode = nearLeft ? 'left' : 'right';
+                    pendingStamp.resizing = true;
+                    pendingStamp.dragging = false;
+                    pendingStamp.resizeStartX = Math.max(10, Math.abs(lx));
+                    pendingStamp.resizeStartStretchX = pendingStamp.stretchX || 1.0;
+                } else if ((nearTop || nearBottom) && nearMidX) {
+                    // 上下中央：縦長変形
+                    pendingStamp.handleMode = nearTop ? 'top' : 'bottom';
+                    pendingStamp.resizing = true;
+                    pendingStamp.dragging = false;
+                    pendingStamp.resizeStartY = Math.max(10, Math.abs(ly));
+                    pendingStamp.resizeStartStretchY = pendingStamp.stretchY || 1.0;
+                } else if (Math.abs(lx) > halfW + hitR * 0.4 || Math.abs(ly) > halfH + hitR * 0.4) {
+                    // 枠の外側付近：全体拡大縮小
+                    pendingStamp.handleMode = 'corner';
+                    pendingStamp.resizing = true;
+                    pendingStamp.dragging = false;
+                    pendingStamp.resizeStartDist = Math.max(10, Math.hypot(lx, ly));
+                    pendingStamp.resizeStartScale = pendingStamp.scale || 1.0;
+                } else {
+                    // 枠の内側：位置移動
+                    pendingStamp.handleMode = 'center';
+                    pendingStamp.dragging = true;
+                    pendingStamp.resizing = false;
+                }
+                renderEditorView();
+                return;
+            }
+
+            const pt = screenToLayerCoord(e.clientX, e.clientY, canvas);
+            if (currentTool === 'ruler') {
+                activeRulerPull = { startPt: pt, currentPt: pt, active: true };
+                renderEditorView();
+                return;
+            }
+            if (currentTool === 'fill') {
+                if (isStampEditorMode) {
+                    pushStampEditorHistory();
+                    if (floodFillOnContext(stampEditorCtx, pt.x, pt.y, activeColor)) {
+                        renderEditorView();
+                        showToast('スタンプキャンバスを塗りつぶしました！');
+                    }
+                } else {
+                    const targetLayer = getCurrentLayers()[activeLayerIdx];
+                    const beforeData = targetLayer.ctx.getImageData(0, 0, CANVAS_RES, CANVAS_RES).data;
+                    pushHistory(activeFrameIdx, activeLayerIdx);
+                    const afterImgData = floodFillOnContext(targetLayer.ctx, pt.x, pt.y, activeColor);
+                    if (afterImgData) {
+                        const maskImg = targetLayer.strokeMaskCtx.createImageData(CANVAS_RES, CANVAS_RES);
+                        const mData = maskImg.data;
+                        const aData = afterImgData.data;
+                        for (let i = 0; i < aData.length; i += 4) {
+                            if (
+                                Math.abs(aData[i] - beforeData[i]) > 2 ||
+                                Math.abs(aData[i + 1] - beforeData[i + 1]) > 2 ||
+                                Math.abs(aData[i + 2] - beforeData[i + 2]) > 2 ||
+                                Math.abs(aData[i + 3] - beforeData[i + 3]) > 2
+                            ) {
+                                mData[i] = 255;
+                                mData[i + 1] = 255;
+                                mData[i + 2] = 255;
+                                mData[i + 3] = 255;
+                            }
+                        }
+                        targetLayer.strokeMaskCtx.putImageData(maskImg, 0, 0);
+                        targetLayer.hasCurrentStrokeMask = true;
+                        syncAllViews();
+                        showToast(`${targetLayer.name} に流し込み塗りつぶししました！`);
+                    }
+                }
+                return;
+            }
+
+            isDrawingStroke = true;
+            lastDrawPt = pt;
+            if (isStampEditorMode) {
+                pushStampEditorHistory();
+                drawSegmentOnLayer(stampEditorCtx, pt, { x: pt.x + 0.01, y: pt.y + 0.01 });
+            } else {
+                const targetLayer = getCurrentLayers()[activeLayerIdx];
+                pushHistory(activeFrameIdx, activeLayerIdx);
+                if (currentTool !== 'eraser') {
+                    targetLayer.strokeMaskCtx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+                    targetLayer.hasCurrentStrokeMask = true;
+                }
+                drawSegmentOnLayer(targetLayer.ctx, pt, { x: pt.x + 0.01, y: pt.y + 0.01 }, currentTool !== 'eraser' ? targetLayer.strokeMaskCtx : null);
+            }
+            renderEditorView();
+        });
+
+        canvas.addEventListener('pointermove', e => {
+            if (!activePointers.has(e.pointerId)) return;
+            e.preventDefault();
+            activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (activePointers.size >= 2 && pinchStartDist) {
+                const pts = Array.from(activePointers.values());
+                const curDist = Math.max(10, getTouchDistance(pts[0], pts[1]));
+                const curMid = getTouchMidpoint(pts[0], pts[1]);
+                const nextZoom = Math.max(1.0, Math.min(5.0, pinchStartZoom * (curDist / pinchStartDist)));
+                zoomLevel = Math.round(nextZoom * 20) / 20;
+
+                const rect = canvas.getBoundingClientRect();
+                const scaleRatio = CANVAS_RES / Math.max(1, rect.width);
+                panX = pinchStartPan.x + (curMid.x - pinchStartMid.x) * scaleRatio;
+                panY = pinchStartPan.y + (curMid.y - pinchStartMid.y) * scaleRatio;
+                clampPan();
+
+                document.getElementById('canvas-zoom').value = String(zoomLevel);
+                document.getElementById('zoom-val').textContent = `${zoomLevel.toFixed(1)}x`;
+                document.getElementById('zoom-badge').textContent = `ZOOM: ${zoomLevel.toFixed(1)}x`;
+                renderEditorView();
+                return;
+            }
+
+            if (activeRulerPull && activeRulerPull.active) {
+                activeRulerPull.currentPt = screenToLayerCoord(e.clientX, e.clientY, canvas);
+                renderEditorView();
+                return;
+            }
+
+            if (pendingStamp && pendingStamp.resizing) {
+                const pt = screenToLayerCoord(e.clientX, e.clientY, canvas);
+                const rotDeg = (typeof pendingStamp.rotDeg === 'number') ? pendingStamp.rotDeg : 0;
+                const rad = (-rotDeg * Math.PI) / 180;
+                const rawDx = pt.x - pendingStamp.x;
+                const rawDy = pt.y - pendingStamp.y;
+                const lx = rawDx * Math.cos(rad) - rawDy * Math.sin(rad);
+                const ly = rawDx * Math.sin(rad) + rawDy * Math.cos(rad);
+
+                if (pendingStamp.handleMode === 'left' || pendingStamp.handleMode === 'right') {
+                    const curX = Math.max(8, Math.abs(lx));
+                    const startX = Math.max(8, pendingStamp.resizeStartX || 24);
+                    const nextSX = (pendingStamp.resizeStartStretchX || 1.0) * (curX / startX);
+                    pendingStamp.stretchX = Math.max(0.25, Math.min(4.0, Math.round(nextSX * 100) / 100));
+                    document.getElementById('shape-stretch-x').value = String(Math.min(2.5, Math.max(0.4, pendingStamp.stretchX)));
+                    updateShapeStretchLabels();
+                } else if (pendingStamp.handleMode === 'top' || pendingStamp.handleMode === 'bottom') {
+                    const curY = Math.max(8, Math.abs(ly));
+                    const startY = Math.max(8, pendingStamp.resizeStartY || 24);
+                    const nextSY = (pendingStamp.resizeStartStretchY || 1.0) * (curY / startY);
+                    pendingStamp.stretchY = Math.max(0.25, Math.min(4.0, Math.round(nextSY * 100) / 100));
+                    document.getElementById('shape-stretch-y').value = String(Math.min(2.5, Math.max(0.4, pendingStamp.stretchY)));
+                    updateShapeStretchLabels();
+                } else {
+                    const curDist = Math.max(8, Math.hypot(lx, ly));
+                    const startDist = Math.max(8, pendingStamp.resizeStartDist || 30);
+                    const ratio = Math.pow(curDist / startDist, 1.35);
+                    const nextScale = (pendingStamp.resizeStartScale || 1.0) * ratio;
+                    pendingStamp.scale = Math.max(0.2, Math.min(12.0, Math.round(nextScale * 100) / 100));
+                }
+                renderEditorView();
+                return;
+            }
+
+            if (pendingStamp && pendingStamp.dragging) {
+                const pt = screenToLayerCoord(e.clientX, e.clientY, canvas);
+                pendingStamp.x = pt.x;
+                pendingStamp.y = pt.y;
+                renderEditorView();
+                return;
+            }
+
+            if (isDrawingStroke) {
+                const pt = screenToLayerCoord(e.clientX, e.clientY, canvas);
+                if (lastDrawPt) {
+                    if (isStampEditorMode) {
+                        drawSegmentOnLayer(stampEditorCtx, lastDrawPt, pt);
+                    } else {
+                        const targetLayer = getCurrentLayers()[activeLayerIdx];
+                        drawSegmentOnLayer(targetLayer.ctx, lastDrawPt, pt, currentTool !== 'eraser' ? targetLayer.strokeMaskCtx : null);
+                    }
+                    lastDrawPt = pt;
+                    renderEditorView();
+                }
+            }
+        });
+
+        const handleEnd = e => {
+            if (activeRulerPull && activeRulerPull.active && activeRulerPull.startPt && activeRulerPull.currentPt) {
+                const pA = activeRulerPull.startPt;
+                const pB = activeRulerPull.currentPt;
+                const dist = Math.hypot(pB.x - pA.x, pB.y - pA.y);
+                if (dist > 1.5) {
+                    const size = parseFloat(document.getElementById('brush-size').value) || 8.0;
+                    const strokeWidth = Math.max(1.5, size * 0.25);
+                    const applyRulerStroke = (ctx, maskCtx) => {
+                        ctx.save();
+                        ctx.strokeStyle = activeColor;
+                        ctx.lineWidth = strokeWidth;
+                        ctx.lineCap = 'round';
+                        ctx.lineJoin = 'round';
+                        ctx.beginPath();
+                        ctx.moveTo(pA.x, pA.y);
+                        if (rulerPullShapeMode === 'arc') {
+                            const mx = (pA.x + pB.x) / 2;
+                            const my = (pA.y + pB.y) / 2;
+                            const dx = pB.x - pA.x;
+                            const dy = pB.y - pA.y;
+                            ctx.quadraticCurveTo(mx - dy * 0.28, my + dx * 0.28, pB.x, pB.y);
+                        } else {
+                            ctx.lineTo(pB.x, pB.y);
+                        }
+                        ctx.stroke();
+                        ctx.restore();
+                        if (maskCtx) {
+                            maskCtx.save();
+                            maskCtx.strokeStyle = '#ffffff';
+                            maskCtx.lineWidth = strokeWidth;
+                            maskCtx.lineCap = 'round';
+                            maskCtx.lineJoin = 'round';
+                            maskCtx.beginPath();
+                            maskCtx.moveTo(pA.x, pA.y);
+                            if (rulerPullShapeMode === 'arc') {
+                                const mx = (pA.x + pB.x) / 2;
+                                const my = (pA.y + pB.y) / 2;
+                                const dx = pB.x - pA.x;
+                                const dy = pB.y - pA.y;
+                                maskCtx.quadraticCurveTo(mx - dy * 0.28, my + dx * 0.28, pB.x, pB.y);
+                            } else {
+                                maskCtx.lineTo(pB.x, pB.y);
+                            }
+                            maskCtx.stroke();
+                            maskCtx.restore();
+                        }
+                    };
+                    if (isStampEditorMode) {
+                        pushStampEditorHistory();
+                        applyRulerStroke(stampEditorCtx, null);
+                    } else {
+                        const targetLayer = getCurrentLayers()[activeLayerIdx];
+                        pushHistory(activeFrameIdx, activeLayerIdx);
+                        targetLayer.strokeMaskCtx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+                        targetLayer.hasCurrentStrokeMask = true;
+                        applyRulerStroke(targetLayer.ctx, targetLayer.strokeMaskCtx);
+                    }
+                }
+                activeRulerPull = null;
+                syncAllViews();
+            }
+            activePointers.delete(e.pointerId);
+            if (activePointers.size < 2) {
+                pinchStartDist = null;
+            }
+            if (pendingStamp && (pendingStamp.dragging || pendingStamp.resizing)) {
+                pendingStamp.dragging = false;
+                pendingStamp.resizing = false;
+                renderEditorView();
+            }
+            if (isDrawingStroke && !isStampEditorMode) {
+                renderFittingCanvas();
+                updateSheetPreview();
+            }
+            isDrawingStroke = false;
+            lastDrawPt = null;
+        };
+        canvas.addEventListener('pointerup', handleEnd);
+        canvas.addEventListener('pointercancel', handleEnd);
+    }
+
+    function syncAllViews() {
+        renderEditorView();
+        renderFittingCanvas();
+        updateSheetPreview();
+    }
+
+    function clearFrameLayers(fIdx) {
+        frames[fIdx].forEach(l => l.ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES));
+    }
+
+    function shadeHexColor(hex, factor) {
+        const clean = (normalizeHex(hex) || '#0284c7').slice(1);
+        const r = parseInt(clean.slice(0, 2), 16);
+        const g = parseInt(clean.slice(2, 4), 16);
+        const b = parseInt(clean.slice(4, 6), 16);
+        const adj = v => Math.max(0, Math.min(255, Math.round(v + (factor >= 0 ? (255 - v) * factor : v * factor))));
+        return `#${adj(r).toString(16).padStart(2, '0')}${adj(g).toString(16).padStart(2, '0')}${adj(b).toString(16).padStart(2, '0')}`;
+    }
+
+    function shiftHueHex(hex, degShift) {
+        const clean = (normalizeHex(hex) || '#0284c7').slice(1);
+        let r = parseInt(clean.slice(0, 2), 16) / 255;
+        let g = parseInt(clean.slice(2, 4), 16) / 255;
+        let b = parseInt(clean.slice(4, 6), 16) / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b);
+        let h = 0, s = 0, l = (max + min) / 2;
+        if (max !== min) {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            switch (max) {
+                case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                case g: h = (b - r) / d + 2; break;
+                case b: h = (r - g) / d + 4; break;
+            }
+            h /= 6;
+        }
+        h = (h * 360 + degShift) % 360;
+        if (h < 0) h += 360;
+        h /= 360;
+        const hue2rgb = (p, q, t) => {
+            if (t < 0) t += 1;
+            if (t > 1) t -= 1;
+            if (t < 1 / 6) return p + (q - p) * 6 * t;
+            if (t < 1 / 2) return q;
+            if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+            return p;
+        };
+        let nr, ng, nb;
+        if (s === 0) {
+            nr = ng = nb = l;
+        } else {
+            const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+            const p = 2 * l - q;
+            nr = hue2rgb(p, q, h + 1 / 3);
+            ng = hue2rgb(p, q, h);
+            nb = hue2rgb(p, q, h - 1 / 3);
+        }
+        const toH = v => Math.max(0, Math.min(255, Math.round(v * 255))).toString(16).padStart(2, '0');
+        return `#${toH(nr)}${toH(ng)}${toH(nb)}`;
+    }
+
+    function getEyeGradientStops(explicitMode = null) {
+        const modeEl = document.getElementById('eye-grad-mode');
+        const midEl = document.getElementById('eye-grad-mid');
+        const mode = explicitMode || (modeEl ? modeEl.value : 'from_palette');
+        const mid = Math.max(0.15, Math.min(0.85, parseFloat(midEl ? midEl.value : '0.55') || 0.55));
+        const base = normalizeHex(activeColor) || '#0284c7';
+
+        if (mode === 'two_tone_palette') {
+            return {
+                mid,
+                c0: shadeHexColor(base, -0.45),
+                c1: base,
+                c2: shiftHueHex(base, 42)
+            };
+        }
+        if (mode === 'blue_ocean') {
+            return { mid, c0: '#1e3a8a', c1: '#0284c7', c2: '#38bdf8' };
+        }
+        if (mode === 'rose_berry') {
+            return { mid, c0: '#831843', c1: '#db2777', c2: '#f472b6' };
+        }
+        if (mode === 'emerald_forest') {
+            return { mid, c0: '#064e3b', c1: '#059669', c2: '#34d399' };
+        }
+        if (mode === 'violet_nebula') {
+            return { mid, c0: '#3b0764', c1: '#7e22ce', c2: '#c084fc' };
+        }
+        if (mode === 'amber_sunset') {
+            return { mid, c0: '#7c2d12', c1: '#ea580c', c2: '#fbbf24' };
+        }
+        // 既定: パレット選択色ベース（深み→基準色→明るいハイライト色）
+        return {
+            mid,
+            c0: shadeHexColor(base, -0.48),
+            c1: base,
+            c2: shadeHexColor(base, 0.45)
+        };
+    }
+
+    function buildIrisGradient(ctx, cx, cy, radius, explicitMode = null) {
+        const angEl = document.getElementById('eye-grad-angle');
+        const deg = parseInt(angEl ? angEl.value : '0', 10) || 0;
+        // 0°は上から下への縦グラデーション
+        const rad = ((deg + 90) * Math.PI) / 180;
+        const dx = Math.cos(rad) * radius;
+        const dy = Math.sin(rad) * radius;
+        const stops = getEyeGradientStops(explicitMode);
+        const grad = ctx.createLinearGradient(cx - dx, cy - dy, cx + dx, cy + dy);
+        grad.addColorStop(0, stops.c0);
+        grad.addColorStop(stops.mid, stops.c1);
+        grad.addColorStop(1, stops.c2);
+        return grad;
+    }
+
+    let liveGradientPreviewEnabled = true;
+    const irisGradientConfirmed = [false, false];
+    let userPickedGradient = false;
+
+    function hasAnyIrisContent(fIdx) {
+        const ctx = frames[fIdx][0].ctx;
+        const d = ctx.getImageData(0, 0, CANVAS_RES, CANVAS_RES).data;
+        for (let i = 3; i < d.length; i += 64) {
+            if (d[i] > 10) return true;
+        }
+        return false;
+    }
+
+    function isIrisGradientLocked(fIdx) {
+        return Boolean(irisGradientConfirmed[fIdx]) || Boolean(pendingStamp) || activeLayerIdx !== 0;
+    }
+
+    // 今回描いた部分（maskCanvasがあればその領域、なければ塗られている内側）だけにグラデーションを適用し、
+    // 他の確定済み描画や外側には一切影響を与えない安全関数
+    function applyGradientInsideCanvasPixels(ctx, explicitMode = null, maskCanvas = null) {
+        const sourceForBounds = maskCanvas || ctx.canvas;
+        const boundsData = sourceForBounds.getContext('2d').getImageData(0, 0, CANVAS_RES, CANVAS_RES).data;
+        let minX = CANVAS_RES, minY = CANVAS_RES, maxX = -1, maxY = -1;
+        for (let y = 0; y < CANVAS_RES; y++) {
+            for (let x = 0; x < CANVAS_RES; x++) {
+                const a = boundsData[(y * CANVAS_RES + x) * 4 + 3];
+                if (a > 8) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
+        if (maxX < minX || maxY < minY) return false;
+
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+        const radius = Math.max(12, Math.max(maxX - minX, maxY - minY) / 2);
+
+        const gradCanvas = document.createElement('canvas');
+        gradCanvas.width = CANVAS_RES;
+        gradCanvas.height = CANVAS_RES;
+        const gctx = gradCanvas.getContext('2d');
+        gctx.fillStyle = buildIrisGradient(gctx, cx, cy, radius, explicitMode);
+        gctx.fillRect(0, 0, CANVAS_RES, CANVAS_RES);
+
+        if (maskCanvas) {
+            // 「今回描いたマスク領域（＋現在描画中の実ピクセル）」の重なり部分だけにグラデーションを作る
+            const targetGradRegion = document.createElement('canvas');
+            targetGradRegion.width = CANVAS_RES;
+            targetGradRegion.height = CANVAS_RES;
+            const tgCtx = targetGradRegion.getContext('2d');
+            tgCtx.drawImage(gradCanvas, 0, 0);
+            tgCtx.globalCompositeOperation = 'destination-in';
+            tgCtx.drawImage(maskCanvas, 0, 0);
+            tgCtx.drawImage(ctx.canvas, 0, 0);
+
+            // 元のレイヤーから「今回描いたマスク領域」だけをくり抜き、その上にグラデ領域を合成（他の過去描画はそのまま保持）
+            const preservedBase = document.createElement('canvas');
+            preservedBase.width = CANVAS_RES;
+            preservedBase.height = CANVAS_RES;
+            const pCtx = preservedBase.getContext('2d');
+            pCtx.drawImage(ctx.canvas, 0, 0);
+            pCtx.globalCompositeOperation = 'destination-out';
+            pCtx.drawImage(maskCanvas, 0, 0);
+
+            ctx.save();
+            ctx.globalCompositeOperation = 'source-over';
+            ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            ctx.drawImage(preservedBase, 0, 0);
+            ctx.drawImage(targetGradRegion, 0, 0);
+            ctx.restore();
+            return true;
+        }
+
+        gctx.globalCompositeOperation = 'destination-in';
+        gctx.drawImage(ctx.canvas, 0, 0);
+
+        ctx.save();
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+        ctx.drawImage(gradCanvas, 0, 0);
+        ctx.restore();
+        return true;
+    }
+
+    function applyLiveGradientPreviewIfActive(targetBoth = false, forceUnlock = false) {
+        // パレット色変更時に確定済みピクセルを引きずらないよう、自動上書きは無効化
+        return;
+        const modeEl = document.getElementById('eye-grad-mode');
+        const selectedMode = modeEl ? modeEl.value : 'from_palette';
+
+        if (targetBoth) {
+            [0, 1].forEach(idx => {
+                if (forceUnlock) irisGradientConfirmed[idx] = false;
+                if (!irisGradientConfirmed[idx]) {
+                    const layer = frames[idx][activeLayerIdx];
+                    applyGradientInsideCanvasPixels(layer.ctx, selectedMode);
+                }
+            });
+            syncAllViews();
+            return;
+        }
+
+        if (forceUnlock) {
+            irisGradientConfirmed[activeFrameIdx] = false;
+        }
+
+        // スタンプ配置中・確定済みロック中はグラデーションを上書きしない
+        if (irisGradientConfirmed[activeFrameIdx] || Boolean(pendingStamp)) return;
+
+        const targetLayer = getCurrentLayers()[activeLayerIdx];
+        if (applyGradientInsideCanvasPixels(targetLayer.ctx, selectedMode)) {
+            syncAllViews();
+        }
+    }
+
+    function onEyeGradientSettingsChange() {
+        const angEl = document.getElementById('eye-grad-angle');
+        const midEl = document.getElementById('eye-grad-mid');
+        const deg = parseInt(angEl ? angEl.value : '0', 10) || 0;
+        const mid = parseFloat(midEl ? midEl.value : '0.55') || 0.55;
+        document.getElementById('grad-angle-val').textContent = `${deg}°`;
+        document.getElementById('grad-mid-val').textContent = mid.toFixed(2);
+        // グラデ専用コントロールを動かしたときは選択中レイヤー（図形目・手描き目・虹彩）の中身だけに即反映
+        userPickedGradient = true;
+        irisGradientConfirmed[activeFrameIdx] = false;
+        const modeEl = document.getElementById('eye-grad-mode');
+        const selectedMode = modeEl ? modeEl.value : 'from_palette';
+        const targetLayer = isStampEditorMode ? null : getCurrentLayers()[activeLayerIdx];
+        if (isStampEditorMode) {
+            applyGradientInsideCanvasPixels(stampEditorCtx, selectedMode);
+            renderEditorView();
+        } else if (targetLayer) {
+            const activeMask = targetLayer.hasCurrentStrokeMask ? targetLayer.strokeMaskCanvas : null;
+            if (!applyGradientInsideCanvasPixels(targetLayer.ctx, selectedMode, activeMask) && activeLayerIdx === 0) {
+                drawIrisOnlyOnFrame(activeFrameIdx, selectedMode, 64, 76, true);
+            }
+            syncAllViews();
+        }
+    }
+
+    function drawIrisOnlyOnFrame(fIdx, explicitMode = null, rx = 64, ry = 76, skipHistory = false) {
+        const targetLayers = frames[fIdx];
+        if (!skipHistory) pushHistory(fIdx, 0);
+        const c0 = targetLayers[0].ctx;
+        c0.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+        const cx = 256, cy = 290;
+        c0.fillStyle = buildIrisGradient(c0, cx, cy, Math.max(rx, ry), explicitMode);
+        c0.beginPath();
+        c0.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        c0.fill();
+
+        c0.fillStyle = '#090d16';
+        c0.beginPath();
+        c0.ellipse(cx, cy - 2, Math.round(rx * 0.41), Math.round(ry * 0.45), 0, 0, Math.PI * 2);
+        c0.fill();
+    }
+
+    function applyGradientToCurrentIris() {
+        const modeEl = document.getElementById('eye-grad-mode');
+        const selectedMode = modeEl ? modeEl.value : 'from_palette';
+        if (isStampEditorMode) {
+            pushStampEditorHistory();
+            if (applyGradientInsideCanvasPixels(stampEditorCtx, selectedMode)) {
+                renderEditorView();
+                showToast('スタンプ中身の内側だけにグラデーションを適用しました！');
+            }
+            return;
+        }
+        const targetLayer = getCurrentLayers()[activeLayerIdx];
+        pushHistory(activeFrameIdx, activeLayerIdx);
+        const activeMask = targetLayer.hasCurrentStrokeMask ? targetLayer.strokeMaskCanvas : null;
+        if (!applyGradientInsideCanvasPixels(targetLayer.ctx, selectedMode, activeMask)) {
+            if (activeLayerIdx === 0) {
+                drawIrisOnlyOnFrame(activeFrameIdx, selectedMode, 64, 76, true);
+            } else {
+                showToast(`${targetLayer.name} に先に図形スタンプや手描きで形を描いてから押してください`);
+                return;
+            }
+        }
+        irisGradientConfirmed[activeFrameIdx] = true;
+        syncAllViews();
+        const fLabel = activeFrameIdx === 0 ? 'コマ1(左目)' : 'コマ2(右目)';
+        showToast(`${fLabel} の「${targetLayer.name}」中身だけにグラデーションを確定＆固定しました！`);
+    }
+
+    function applyGradientToBothEyes() {
+        if (isStampEditorMode) exitStampEditorMode();
+        const modeEl = document.getElementById('eye-grad-mode');
+        const selectedMode = modeEl ? modeEl.value : 'from_palette';
+        [0, 1].forEach(fIdx => {
+            const targetLayer = frames[fIdx][activeLayerIdx];
+            pushHistory(fIdx, activeLayerIdx);
+            if (!applyGradientInsideCanvasPixels(targetLayer.ctx, selectedMode) && activeLayerIdx === 0) {
+                drawIrisOnlyOnFrame(fIdx, selectedMode, 64, 76, true);
+            }
+            irisGradientConfirmed[fIdx] = true;
+        });
+        syncAllViews();
+        showToast(`両目の「${LAYER_DEFS[activeLayerIdx].name}」中身だけにグラデーションを一括確定＆固定しました！`);
+    }
+
+    function applyPartComboToFrame(fIdx, mode) {
+        if (!mode) return;
+        const isLeftEye = fIdx === 0;
+        const sign = isLeftEye ? 1 : -1;
+        const targetLayers = frames[fIdx];
+        targetLayers.forEach((_, i) => pushHistory(fIdx, i));
+
+        if (mode === 'blank') {
+            clearFrameLayers(fIdx);
+            return;
+        }
+
+        if (mode === 'brow_only') {
+            targetLayers[2].ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            targetLayers[2].ctx.strokeStyle = '#3b2314';
+            targetLayers[2].ctx.lineWidth = 8;
+            targetLayers[2].ctx.lineCap = 'round';
+            targetLayers[2].ctx.beginPath();
+            targetLayers[2].ctx.moveTo(256 - sign * 102, 148);
+            targetLayers[2].ctx.quadraticCurveTo(256 - sign * 10, 114, 256 + sign * 100, 142);
+            targetLayers[2].ctx.stroke();
+            return;
+        }
+
+        if (mode === 'iris_only') {
+            irisGradientConfirmed[fIdx] = false;
+            drawIrisOnlyOnFrame(fIdx, null, 64, 76);
+            return;
+        }
+
+        if (mode === 'wink_close') {
+            targetLayers[0].ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            targetLayers[1].ctx.clearRect(0, 0, CANVAS_RES, CANVAS_RES);
+            const c1 = targetLayers[1].ctx;
+            c1.strokeStyle = '#111827';
+            c1.lineWidth = 12;
+            c1.lineCap = 'round';
+            c1.beginPath();
+            c1.moveTo(256 - sign * 100, 286);
+            c1.quadraticCurveTo(256, 216, 256 + sign * 102, 286);
+            c1.stroke();
+
+            c1.lineWidth = 6;
+            c1.beginPath();
+            c1.moveTo(256 - sign * 78, 268);
+            c1.lineTo(256 - sign * 116, 254);
+            c1.stroke();
+            return;
+        }
+
+        clearFrameLayers(fIdx);
+        irisGradientConfirmed[fIdx] = (mode !== 'palette_custom');
+        const modeMap = {
+            pink_cute: 'rose_berry',
+            emerald_mint: 'emerald_forest',
+            violet_galaxy: 'violet_nebula',
+            amber_gold: 'amber_sunset',
+            palette_custom: 'from_palette',
+            blue_open: 'blue_ocean'
+        };
+        const gradMode = modeMap[mode] || 'blue_ocean';
+        const isPink = mode === 'pink_cute';
+        const c0 = targetLayers[0].ctx;
+        const cx = 256, cy = 290;
+        c0.fillStyle = buildIrisGradient(c0, cx, cy, 80, gradMode);
+        c0.beginPath();
+        c0.ellipse(cx, cy, 66, 78, 0, 0, Math.PI * 2);
+        c0.fill();
+
+        c0.fillStyle = '#090d16';
+        c0.beginPath();
+        c0.ellipse(cx, cy - 2, 28, 35, 0, 0, Math.PI * 2);
+        c0.fill();
+
+        const c1 = targetLayers[1].ctx;
+        c1.strokeStyle = '#111827';
+        c1.lineCap = 'round';
+        c1.lineWidth = 13;
+        c1.beginPath();
+        c1.moveTo(256 - sign * 100, 258);
+        c1.quadraticCurveTo(256 - sign * 4, 182, 256 + sign * 102, 250);
+        c1.stroke();
+
+        c1.lineWidth = 7;
+        c1.beginPath();
+        c1.moveTo(256 - sign * 78, 232);
+        c1.lineTo(256 - sign * 116, 214);
+        c1.stroke();
+
+        const c2 = targetLayers[2].ctx;
+        c2.strokeStyle = isPink ? '#500724' : '#3b2314';
+        c2.lineWidth = 8;
+        c2.lineCap = 'round';
+        c2.beginPath();
+        c2.moveTo(256 - sign * 102, 148);
+        c2.quadraticCurveTo(256 - sign * 10, 114, 256 + sign * 100, 142);
+        c2.stroke();
+
+        c2.fillStyle = '#ffffff';
+        c2.beginPath();
+        c2.ellipse(256 - sign * 34, 254, 16, 13, -sign * 0.3, 0, Math.PI * 2);
+        c2.fill();
+    }
+
+    function applyPartComboToCurrentFrame() {
+        const mode = document.getElementById('part-combo-select').value;
+        if (!mode) return;
+        if (isStampEditorMode) exitStampEditorMode();
+        applyPartComboToFrame(activeFrameIdx, mode);
+        syncAllViews();
+        const fLabel = activeFrameIdx === 0 ? 'コマ1(左目)' : 'コマ2(右目)';
+        const labels = {
+            blank: '完全まっさら（白紙）',
+            blue_open: '青系 開眼セット',
+            pink_cute: 'ローズ系 開眼セット',
+            emerald_mint: 'エメラルド/ミント 開眼セット',
+            violet_galaxy: 'バイオレット/銀河 開眼セット',
+            amber_gold: 'アンバー/ゴールド 開眼セット',
+            palette_custom: 'パレット選択色グラデ 開眼セット',
+            wink_close: 'ウインク／片目閉じ線',
+            brow_only: '眉毛パーツ',
+            iris_only: 'メンタマ（虹彩・瞳孔）パーツ'
+        };
+        showToast(`${fLabel} に「${labels[mode] || mode}」を読み込みました`);
+    }
+
+    // ==================== FITTING VIEW ====================
+    function handleBgUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        setPickerFileName('bg-file-name', file.name);
+        const reader = new FileReader();
+        reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+                bgImage = img;
+                renderFittingCanvas();
+                showToast('ドール/キット写真を読み込みました！');
+            };
+            img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function clearBgPhoto() {
+        bgImage = null;
+        document.getElementById('bg-file-input').value = '';
+        setPickerFileName('bg-file-name', '');
+        renderFittingCanvas();
+    }
+
+    function resetFittingTransform() {
+        fitCenter = { x: 220, y: 165 };
+        fitLeftOffset = { x: 0, y: 0 };
+        fitRightOffset = { x: 0, y: 0 };
+        document.getElementById('fit-scale').value = '1.0';
+        document.getElementById('fit-gap').value = '0.62';
+        document.getElementById('fit-rot').value = '0';
+        renderFittingCanvas();
+    }
+
+    function renderFittingCanvas() {
+        const canvas = document.getElementById('fitting-canvas');
+        const ctx = canvas.getContext('2d');
+        const w = canvas.width;
+        const h = canvas.height;
+
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#090d16';
+        ctx.fillRect(0, 0, w, h);
+
+        if (bgImage) {
+            const ratio = Math.min(w / bgImage.width, h / bgImage.height);
+            const dw = bgImage.width * ratio;
+            const dh = bgImage.height * ratio;
+            ctx.drawImage(bgImage, (w - dw) / 2, (h - dh) / 2, dw, dh);
+        } else {
+            ctx.strokeStyle = 'rgba(148, 163, 184, 0.18)';
+            ctx.beginPath();
+            ctx.ellipse(w / 2, h / 2 + 12, 76, 94, 0, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.fillStyle = '#64748b';
+            ctx.font = '11px monospace';
+            ctx.textAlign = 'center';
+            ctx.fillText('写真をアップして指/マウスで顔パーツに位置合わせ！', w / 2, h - 16);
+        }
+
+        const scale = parseFloat(document.getElementById('fit-scale').value) || 1.0;
+        const gapMul = parseFloat(document.getElementById('fit-gap').value) || 0.62;
+        const tiltDeg = parseInt(document.getElementById('fit-rot').value, 10) || 0;
+
+        document.getElementById('fit-scale-val').textContent = `${scale.toFixed(2)}x`;
+        document.getElementById('fit-gap-val').textContent = `${gapMul.toFixed(2)}x`;
+        document.getElementById('fit-rot-val').textContent = `${tiltDeg > 0 ? '+' : ''}${tiltDeg}°`;
+
+        const baseSize = 78 * scale;
+        const imgLeft = composeFrameImage(0, 256);
+        const imgRight = composeFrameImage(1, 256);
+
+        const leftRad = (tiltDeg * Math.PI) / 180;
+        const rightRad = (-tiltDeg * Math.PI) / 180;
+        const gapDist = baseSize * 0.56 * gapMul;
+
+        const lx = fitCenter.x - gapDist + fitLeftOffset.x;
+        const ly = fitCenter.y + fitLeftOffset.y;
+        const rx = fitCenter.x + gapDist + fitRightOffset.x;
+        const ry = fitCenter.y + fitRightOffset.y;
+
+        ctx.save();
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(leftRad);
+        ctx.drawImage(imgLeft, -baseSize / 2, -baseSize / 2, baseSize, baseSize);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(rx, ry);
+        ctx.rotate(rightRad);
+        ctx.drawImage(imgRight, -baseSize / 2, -baseSize / 2, baseSize, baseSize);
+        ctx.restore();
+        ctx.restore();
+    }
+
+    function setupFittingEvents() {
+        const canvas = document.getElementById('fitting-canvas');
+        const getPt = e => {
+            const r = canvas.getBoundingClientRect();
+            return {
+                x: ((e.clientX - r.left) / r.width) * canvas.width,
+                y: ((e.clientY - r.top) / r.height) * canvas.height
+            };
+        };
+        canvas.addEventListener('pointerdown', e => {
+            e.preventDefault();
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+            fitDragging = true;
+            fitDragStart = getPt(e);
+        });
+        canvas.addEventListener('pointermove', e => {
+            if (!fitDragging || !fitDragStart) return;
+            e.preventDefault();
+            const pt = getPt(e);
+            const dx = pt.x - fitDragStart.x;
+            const dy = pt.y - fitDragStart.y;
+            fitDragStart = pt;
+
+            const target = document.getElementById('fit-target').value;
+            if (target === 'left') {
+                fitLeftOffset.x += dx;
+                fitLeftOffset.y += dy;
+            } else if (target === 'right') {
+                fitRightOffset.x += dx;
+                fitRightOffset.y += dy;
+            } else {
+                fitCenter.x = Math.max(20, Math.min(canvas.width - 20, fitCenter.x + dx));
+                fitCenter.y = Math.max(20, Math.min(canvas.height - 20, fitCenter.y + dy));
+            }
+            renderFittingCanvas();
+        });
+        const stop = () => { fitDragging = false; fitDragStart = null; };
+        canvas.addEventListener('pointerup', stop);
+        canvas.addEventListener('pointercancel', stop);
+    }
+
+    // ==================== DENSE MM SHEET, PDF GENERATOR, WEB SHARE & WEB PRINT ====================
+    function renderSheetToCanvas(targetCanvas, scaleMul, pageIdx = 0, totalPages = 1) {
+        const mmBase = Math.max(1.5, parseFloat(document.getElementById('decal-mm').value) || 7.0);
+        const paperKey = document.getElementById('paper-size').value;
+        const sizeMode = document.getElementById('sheet-size-mode').value;
+        const spec = PAPER_SPECS[paperKey] || PAPER_SPECS.A4;
+
+        document.getElementById('mm-info').textContent = `${mmBase.toFixed(1)}mm / ${spec.label} (${spec.wMm}×${spec.hMm}mm)`;
+
+        const baseW = spec.baseW;
+        const baseH = spec.baseH;
+        // 書き出し時は高精細（約300dpi相当以上）を確保して細かい目やまつ毛もクッキリ再現
+        const effectiveScale = scaleMul > 1 ? Math.max(scaleMul, Math.ceil((spec.wMm / 25.4 * 350) / baseW)) : 1;
+        targetCanvas.width = Math.round(baseW * effectiveScale);
+        targetCanvas.height = Math.round(baseH * effectiveScale);
+
+        const ctx = targetCanvas.getContext('2d');
+        ctx.save();
+        ctx.scale(effectiveScale, effectiveScale);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, baseW, baseH);
+
+        const pxPerMm = baseW / spec.wMm;
+        const marginX = 12;
+        const topHeaderY = 22;
+        const bottomMargin = 10;
+
+        ctx.fillStyle = '#0f172a';
+        ctx.font = 'bold 10px monospace';
+        const pageStr = totalPages > 1 ? ` [Page ${pageIdx + 1}/${totalPages}]` : '';
+        ctx.fillText(`DECAL SHEET: ${spec.label} (${spec.wMm}x${spec.hMm}mm)${pageStr}`, marginX, 14);
+
+        const img0 = composeFrameImage(0, 512);
+        const img1 = composeFrameImage(1, 512);
+
+        const variants = sizeMode === '1_type'
+            ? [mmBase]
+            : [Math.max(1.5, mmBase - 0.5), mmBase, mmBase + 0.5];
+
+        const availH = baseH - topHeaderY - bottomMargin;
+        const zoneH = availH / variants.length;
+
+        variants.forEach((mm, vIdx) => {
+            const zoneTop = topHeaderY + vIdx * zoneH;
+            const boxPx = Math.max(14, Math.min(baseW * 0.44, mm * pxPerMm));
+            const innerGap = Math.max(3, 1.0 * pxPerMm);
+            const pairW = boxPx * 2 + innerGap;
+            const pairGapX = Math.max(7, 2.2 * pxPerMm);
+            const rowGapY = Math.max(5, 1.8 * pxPerMm);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 9.5px monospace';
+            ctx.fillText(`${mm.toFixed(1)} mm (コマ1 左 / コマ2 右)`, marginX, zoneTop + 10);
+
+            const contentTop = zoneTop + 15;
+            const contentBottom = zoneTop + zoneH - 4;
+            const cols = Math.max(1, Math.floor((baseW - marginX * 2 + pairGapX) / (pairW + pairGapX)));
+            const rows = Math.max(1, Math.floor((contentBottom - contentTop + rowGapY) / (boxPx + rowGapY)));
+
+            for (let r = 0; r < rows; r++) {
+                const y = contentTop + r * (boxPx + rowGapY);
+                if (y + boxPx > contentBottom + 1) break;
+                for (let c = 0; c < cols; c++) {
+                    const pairX = marginX + c * (pairW + pairGapX);
+                    if (pairX + pairW > baseW - marginX + 1) break;
+
+                    // 白紙状態でも面付けレイアウトと切り取り位置がハッキリ分かる極細ガイド枠
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(100, 116, 139, 0.58)';
+                    ctx.lineWidth = 0.65;
+                    ctx.setLineDash([2.2, 2.0]);
+                    ctx.strokeRect(pairX, y, boxPx, boxPx);
+                    ctx.restore();
+                    ctx.drawImage(img0, pairX, y, boxPx, boxPx);
+
+                    const rx = pairX + boxPx + innerGap;
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(100, 116, 139, 0.58)';
+                    ctx.lineWidth = 0.65;
+                    ctx.setLineDash([2.2, 2.0]);
+                    ctx.strokeRect(rx, y, boxPx, boxPx);
+                    ctx.restore();
+                    ctx.drawImage(img1, rx, y, boxPx, boxPx);
+                }
+            }
+        });
+
+        ctx.restore();
+    }
+
+    function updateSheetPreview() {
+        const previewCanvas = document.getElementById('sheet-canvas');
+        const paperKey = document.getElementById('paper-size').value;
+        const spec = PAPER_SPECS[paperKey] || PAPER_SPECS.A4;
+        previewCanvas.style.aspectRatio = `${spec.wMm} / ${spec.hMm}`;
+        renderSheetToCanvas(previewCanvas, 1, 0, 1);
+    }
+
+    function downloadCanvas(canvas, suffix) {
+        const title = (document.getElementById('decal-title').value.trim() || 'doll_face_v9')
+            .replace(/[^a-zA-Z0-9_-]/g, '_');
+        const a = document.createElement('a');
+        a.href = canvas.toDataURL('image/png');
+        a.download = `${title}_${suffix}_${getStamp()}.png`;
+        a.click();
+    }
+
+    function exportSingleDecalPng() {
+        const out = composeFrameImage(activeFrameIdx, 512);
+        const fTag = activeFrameIdx === 0 ? 'frame1_left' : 'frame2_right';
+        downloadCanvas(out, fTag);
+        showToast(`${activeFrameIdx === 0 ? 'コマ1(左目)' : 'コマ2(右目)'} の透過PNGを保存しました！`);
+    }
+
+    function exportSheetPng() {
+        const hiResSheet = document.createElement('canvas');
+        renderSheetToCanvas(hiResSheet, 3, 0, 1);
+        downloadCanvas(hiResSheet, 'hires_mm_sheet');
+        showToast('高精細（3倍解像度）実寸mm面付けシートPNGを保存しました！');
+    }
+
+    function exportFittingSnapshot() {
+        renderFittingCanvas();
+        downloadCanvas(document.getElementById('fitting-canvas'), 'fitting');
+        showToast('試着ビューのスクショを保存しました！');
+    }
+
+    // 純粋JSで実寸mm指定の複数ページPDFバイナリを生成してダウンロード
+    function buildMultiPagePdfBlob(pageCanvases, widthMm, heightMm) {
+        const ptW = +(widthMm * 72 / 25.4).toFixed(2);
+        const ptH = +(heightMm * 72 / 25.4).toFixed(2);
+        const enc = new TextEncoder();
+        const chunks = [];
+        let offset = 0;
+        const offsets = [0];
+
+        function pushBytes(u8) {
+            chunks.push(u8);
+            offset += u8.length;
+        }
+        function pushStr(s) {
+            pushBytes(enc.encode(s));
+        }
+
+        pushStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+
+        const pageCount = pageCanvases.length;
+        // Obj 1: Catalog, Obj 2: Pages
+        // Per page i (0..N-1):
+        //   Page obj = 3 + i*3
+        //   Contents obj = 4 + i*3
+        //   Image XObject = 5 + i*3
+        const totalObjs = 2 + pageCount * 3;
+        const pageObjIds = [];
+        for (let i = 0; i < pageCount; i++) pageObjIds.push(3 + i * 3);
+
+        offsets[1] = offset;
+        pushStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+
+        offsets[2] = offset;
+        pushStr(`2 0 obj\n<< /Type /Pages /Kids [${pageObjIds.map(id => `${id} 0 R`).join(' ')}] /Count ${pageCount} >>\nendobj\n`);
+
+        for (let i = 0; i < pageCount; i++) {
+            const c = pageCanvases[i];
+            const pageId = 3 + i * 3;
+            const contentId = 4 + i * 3;
+            const imgId = 5 + i * 3;
+
+            // 白背景合成済みの300dpi高精細キャンバスを最高画質JPEG(0.99)で埋め込み（全PDFビューア100%互換・高精細）
+            const jpegDataUrl = c.toDataURL('image/jpeg', 0.99);
+            const jb64 = jpegDataUrl.split(',')[1];
+            const jbin = atob(jb64);
+            const imgBytes = new Uint8Array(jbin.length);
+            for (let b = 0; b < jbin.length; b++) imgBytes[b] = jbin.charCodeAt(b);
+            const imgW = c.width;
+            const imgH = c.height;
+            const imgFilter = '/Filter /DCTDecode';
+
+            const contentStream = `q\n${ptW} 0 0 ${ptH} 0 0 cm\n/Im0 Do\nQ\n`;
+            const contentBytes = enc.encode(contentStream);
+
+            offsets[pageId] = offset;
+            pushStr(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${ptW} ${ptH}] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`);
+
+            offsets[contentId] = offset;
+            pushStr(`${contentId} 0 obj\n<< /Length ${contentBytes.length} >>\nstream\n`);
+            pushBytes(contentBytes);
+            pushStr('\nendstream\nendobj\n');
+
+            offsets[imgId] = offset;
+            pushStr(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width ${imgW} /Height ${imgH} /ColorSpace /DeviceRGB /BitsPerComponent 8 ${imgFilter} /Length ${imgBytes.length} >>\nstream\n`);
+            pushBytes(imgBytes);
+            pushStr('\nendstream\nendobj\n');
+        }
+
+        const xrefStart = offset;
+        pushStr(`xref\n0 ${totalObjs + 1}\n`);
+        pushStr('0000000000 65535 f \n');
+        for (let id = 1; id <= totalObjs; id++) {
+            pushStr(`${String(offsets[id]).padStart(10, '0')} 00000 n \n`);
+        }
+        pushStr(`trailer\n<< /Size ${totalObjs + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+        return new Blob(chunks, { type: 'application/pdf' });
+    }
+
+    function exportSheetPdf() {
+        const paperKey = document.getElementById('paper-size').value;
+        const spec = PAPER_SPECS[paperKey] || PAPER_SPECS.A4;
+        const pages = Math.max(1, Math.min(10, parseInt(document.getElementById('pdf-page-count').value, 10) || 1));
+
+        const canvases = [];
+        for (let p = 0; p < pages; p++) {
+            const c = document.createElement('canvas');
+            renderSheetToCanvas(c, 3, p, pages);
+            canvases.push(c);
+        }
+
+        const pdfBlob = buildMultiPagePdfBlob(canvases, spec.wMm, spec.hMm);
+        const url = URL.createObjectURL(pdfBlob);
+        const title = (document.getElementById('decal-title').value.trim() || 'doll_face_v9')
+            .replace(/[^a-zA-Z0-9_-]/g, '_');
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${title}_${spec.label}_${pages}p_${getStamp()}.pdf`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast(`${spec.label} 高画質350dpi実寸PDF（全${pages}ページ）を書き出しました！`);
+    }
+
+    // X投稿・フリー素材配布向けに、適度な大きさと余白・シャープ感を最適化した共有用キャンバスを生成
+    function renderShareSheetForX() {
+        const mmBase = Math.max(1.5, parseFloat(document.getElementById('decal-mm').value) || 7.0);
+        const paperKey = document.getElementById('paper-size').value;
+        const sizeMode = document.getElementById('sheet-size-mode').value;
+        const title = (document.getElementById('decal-title').value.trim() || 'doll_bipla_eye_v9');
+        const spec = PAPER_SPECS[paperKey] || PAPER_SPECS.A4;
+
+        // Xのタイムライン・拡大表示の両方でドット潰れしにくいサイズ（長辺1600px前後）
+        const aspect = spec.wMm / spec.hMm;
+        const outH = aspect < 1 ? 1600 : Math.round(1600 / aspect);
+        const outW = aspect < 1 ? Math.round(1600 * aspect) : 1600;
+
+        const out = document.createElement('canvas');
+        out.width = outW;
+        out.height = outH;
+        const ctx = out.getContext('2d');
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+
+        // 清潔感のある白背景＆上品なフレーム装飾
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+
+        const pad = Math.round(outW * 0.04);
+        const headerH = Math.round(outH * 0.075);
+        const footerH = Math.round(outH * 0.045);
+
+        // ヘッダー帯（DOLL・美プラ フリー素材表記）
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(pad, pad, outW - pad * 2, headerH);
+
+        ctx.fillStyle = '#00f0ff';
+        ctx.font = `bold ${Math.max(18, Math.round(outW * 0.024))}px monospace`;
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`DOLL・美プラ DECAL SHEET // ${title}`, pad + Math.round(outW * 0.02), pad + headerH * 0.36);
+
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = `${Math.max(13, Math.round(outW * 0.0155))}px monospace`;
+        ctx.fillText(`${spec.label} (${spec.wMm}×${spec.hMm}mm) · 基準 ${mmBase.toFixed(1)}mm · FREE FOR DOLL/BIPLA`, pad + Math.round(outW * 0.02), pad + headerH * 0.72);
+
+        // 各サイズを「つぶれにくい大きめサイズ」で整然と並べるX共有レイアウト
+        const img0 = composeFrameImage(0, 512);
+        const img1 = composeFrameImage(1, 512);
+
+        const variants = sizeMode === '1_type'
+            ? [mmBase]
+            : [Math.max(1.5, mmBase - 0.5), mmBase, mmBase + 0.5];
+
+        const bodyTop = pad + headerH + Math.round(outH * 0.018);
+        const bodyBottom = outH - pad - footerH - Math.round(outH * 0.012);
+        const zoneH = (bodyBottom - bodyTop) / variants.length;
+
+        variants.forEach((mm, vIdx) => {
+            const zTop = bodyTop + vIdx * zoneH;
+
+            // セクションラベル
+            ctx.fillStyle = '#1e293b';
+            ctx.font = `bold ${Math.max(14, Math.round(outW * 0.017))}px monospace`;
+            ctx.textBaseline = 'top';
+            ctx.fillText(`■ ${mm.toFixed(1)} mm（左：コマ1 / 右：コマ2）`, pad, zTop + 2);
+
+            const gridTop = zTop + Math.max(24, Math.round(zoneH * 0.14));
+            const gridBottom = zTop + zoneH - Math.max(10, Math.round(zoneH * 0.05));
+            const availW = outW - pad * 2;
+            const availZoneH = Math.max(24, gridBottom - gridTop);
+
+            // Xで見たときに1つ1つの目が小さくなりすぎないよう最小サイズを確保しつつ敷き詰め
+            const targetBoxByW = Math.floor((availW - 24) / 14);
+            const targetBoxByH = Math.floor((availZoneH - 12) / 2);
+            const boxPx = Math.max(24, Math.min(92, Math.min(targetBoxByW, targetBoxByH)));
+            const innerGap = Math.max(4, Math.round(boxPx * 0.12));
+            const pairW = boxPx * 2 + innerGap;
+            const pairGapX = Math.max(10, Math.round(boxPx * 0.34));
+            const rowGapY = Math.max(8, Math.round(boxPx * 0.24));
+
+            const cols = Math.max(1, Math.floor((availW + pairGapX) / (pairW + pairGapX)));
+            const rows = Math.max(1, Math.floor((availZoneH + rowGapY) / (boxPx + rowGapY)));
+            const totalGridW = cols * pairW + (cols - 1) * pairGapX;
+            const startX = pad + Math.floor((availW - totalGridW) / 2);
+
+            for (let r = 0; r < rows; r++) {
+                const y = gridTop + r * (boxPx + rowGapY);
+                if (y + boxPx > gridBottom + 1) break;
+                for (let c = 0; c < cols; c++) {
+                    const px = startX + c * (pairW + pairGapX);
+
+                    // ほんのり薄い枠線で切り取り・ペア関係を分かりやすくしつつ目を主役に
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
+                    ctx.lineWidth = 1;
+                    ctx.setLineDash([3, 3]);
+                    ctx.strokeRect(px, y, boxPx, boxPx);
+                    ctx.strokeRect(px + boxPx + innerGap, y, boxPx, boxPx);
+                    ctx.restore();
+
+                    ctx.drawImage(img0, px, y, boxPx, boxPx);
+                    ctx.drawImage(img1, px + boxPx + innerGap, y, boxPx, boxPx);
+                }
+            }
+        });
+
+        // フッター（フリー素材クレジット）
+        ctx.fillStyle = '#475569';
+        ctx.font = `${Math.max(12, Math.round(outW * 0.0145))}px monospace`;
+        ctx.textBaseline = 'bottom';
+        ctx.fillText('FREE ASSET FOR DOLL & 美少女プラモ // CREATED WITH DOLL・美プラ アイデカール＆試着スタジオ v9', pad, outH - pad * 0.45);
+
+        return out;
+    }
+
+    async function shareSheetImage() {
+        const xShareCanvas = renderShareSheetForX();
+        const title = (document.getElementById('decal-title').value.trim() || 'doll_bipla_eye_v9')
+            .replace(/[^a-zA-Z0-9_-]/g, '_');
+
+        xShareCanvas.toBlob(async blob => {
+            if (!blob) return;
+            const file = new File([blob], `${title}_X_free_asset.png`, { type: 'image/png' });
+            if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({
+                        title: 'DOLL・美プラ アイデカール素材',
+                        text: 'DOLL・美プラ向けアイデカールシート（そのままフリー素材としてどうぞ！）',
+                        files: [file]
+                    });
+                    showToast('X・SNS共有シートを綺麗画質で開きました！');
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+            downloadCanvas(xShareCanvas, 'X_free_asset');
+            showToast('X投稿・フリー素材用に最適化された高精細PNGを保存しました！');
+        }, 'image/png');
+    }
+
+    function printSheetDirect() {
+        const paperKey = document.getElementById('paper-size').value;
+        const spec = PAPER_SPECS[paperKey] || PAPER_SPECS.A4;
+        const hiResSheet = document.createElement('canvas');
+        renderSheetToCanvas(hiResSheet, 3, 0, 1);
+        const dataUrl = hiResSheet.toDataURL('image/png');
+
+        const win = window.open('', '_blank');
+        if (!win) {
+            showToast('ポップアップがブロックされました。ブラウザ設定を確認するかPDF保存をご利用ください');
+            return;
+        }
+        win.document.write(`<!DOCTYPE html><html><head><title>Print Decal Sheet</title>
+        <style>
+            @page { size: ${spec.wMm}mm ${spec.hMm}mm; margin: 0; }
+            body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; background: #fff; }
+            img { width: ${spec.wMm}mm; height: ${spec.hMm}mm; object-fit: contain; display: block; }
+        </style></head><body><img src="${dataUrl}" onload="window.print();"></body></html>`);
+        win.document.close();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initFrames();
+        loadCustomPalette();
+        syncHexInputDisplay();
+        renderPalette();
+        refreshLocalDecalDropdown();
+        refreshSavedStampsDropdown();
+        updateBrushLabel();
+        updateStampRotLabel();
+        updateShapeStretchLabels();
+        setupEditorEvents();
+        setupFittingEvents();
+
+        applyPartComboToFrame(0, 'blank');
+        applyPartComboToFrame(1, 'blank');
+
+        document.getElementById('part-combo-select').value = '';
+        switchFrame(0);
+        resetFittingTransform();
+    });
+</script>
+</body>
+</html>
